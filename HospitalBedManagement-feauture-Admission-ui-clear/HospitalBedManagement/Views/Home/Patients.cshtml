@@ -1,0 +1,156 @@
+@using HospitalBedManagement.Models
+@model HospitalBedManagement.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Patient List";
+}
+
+<section id="patientList" class="view-section active">
+    <!-- Search Bar -->
+    <div class="search-container" style="margin-bottom: 20px;">
+        <div class="search-box glass-card" style="padding: 16px; display: flex; align-items: center; gap: 12px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--text-dim);">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input 
+                type="text" 
+                id="patientSearchInput" 
+                placeholder="Search by bed location (e.g., B101, ICU-A, Ward-B)..." 
+                style="flex: 1; background: transparent; border: none; outline: none; color: var(--text-main); font-size: 0.95rem; font-family: 'Inter', sans-serif;"
+            />
+            <button id="clearSearchBtn" style="display: none; background: transparent; border: none; cursor: pointer; padding: 4px; color: var(--text-dim); transition: color 0.2s;" onclick="clearPatientSearch()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <p id="searchResultCount" style="margin-top: 8px; font-size: 0.85rem; color: var(--text-dim); font-weight: 600;"></p>
+    </div>
+
+    <div class="content-card glass-card">
+        <table class="simple-table">
+            <thead>
+                <tr>
+                    <th>Location</th>
+                    <th>Patient Name</th>
+                    <th>Diagnosis</th>
+                    <th>Adm. Time</th>
+                    <th>Stay Duration</th>
+                    <th>Est. Discharge</th>
+                    <th>Control</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var adm in Model.ActiveAdmissions)
+                {
+                    <tr data-adm-id="@adm.Id.ToString(System.Globalization.CultureInfo.InvariantCulture)" data-bed-location="@(adm.Bed?.BedNumber ?? "N/A")">
+                        <td><span style="background:var(--primary-glow); color:var(--primary-bright); padding:4px 8px; border-radius:6px; font-weight:700; font-size:0.85rem;">@(adm.Bed?.BedNumber ?? "N/A")</span></td>
+                        <td><span style="font-weight:600;">@(adm.Patient?.Name ?? "Unknown")</span></td>
+                        <td><span style="color:var(--text-muted);">@(adm.Patient?.MedicalCondition ?? "N/A")</span></td>
+                        <td><span style="font-weight:600; color:var(--primary-bright);">@adm.AdmissionDate.ToShortTimeString()</span></td>
+                        @{
+                            // Keep server-side calc for initial render to avoid layout shift
+                            var duration = DateTime.UtcNow - adm.AdmissionDate;
+                            var days = duration.Days;
+                            var hours = duration.Hours;
+                            var displayDuration = days > 0 ? $"{days}d {hours}h" : $"{hours}h";
+                            if (days == 0 && hours == 0) displayDuration = "< 1h";
+                        }
+                        <td class="stay-duration" data-admission-time="@adm.AdmissionDate.ToString("o")">@displayDuration</td>
+                        <td><span style="color:var(--primary-bright);">@adm.PredictedDischargeDate.ToShortDateString()</span></td>
+                        <td style="display:flex; gap:10px;">
+                            <button class="btn-primary btn-sml" style="background:transparent; border:1px solid var(--border-active); color:var(--primary-bright);" onclick="openExtendStay(@adm.Id.ToString(System.Globalization.CultureInfo.InvariantCulture))">Extend Stay</button>
+                            <button class="btn-primary btn-sml" style="background:rgba(239, 68, 68, 0.1); color:var(--status-occupied); border:1px solid rgba(239, 68, 68, 0.2);" onclick="executeDischarge(@adm.Id)">Discharge</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        window.allAdmissions = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ActiveAdmissions, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+        window.allBeds = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Beds, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+
+        // Patient search functionality
+        const searchInput = document.getElementById('patientSearchInput');
+        const clearBtn = document.getElementById('clearSearchBtn');
+        const resultCount = document.getElementById('searchResultCount');
+        const tableRows = document.querySelectorAll('#patientList tbody tr');
+
+        function filterPatients() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            tableRows.forEach(row => {
+                const bedLocation = row.getAttribute('data-bed-location').toLowerCase();
+                
+                if (bedLocation.includes(searchTerm)) {
+                    row.style.display = '';
+                    visibleCount++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+
+            // Update result count
+            if (searchTerm) {
+                resultCount.textContent = `Showing ${visibleCount} of ${tableRows.length} patients`;
+                clearBtn.style.display = 'block';
+            } else {
+                resultCount.textContent = '';
+                clearBtn.style.display = 'none';
+            }
+        }
+
+        function clearPatientSearch() {
+            searchInput.value = '';
+            filterPatients();
+            searchInput.focus();
+        }
+
+        // Add event listener for real-time search
+        if (searchInput) {
+            searchInput.addEventListener('input', filterPatients);
+            searchInput.addEventListener('keyup', function(e) {
+                if (e.key === 'Escape') {
+                    clearPatientSearch();
+                }
+            });
+        }
+
+        // Real-time Stay Duration Updater
+        function updateStayDurations() {
+            const elements = document.querySelectorAll('.stay-duration');
+            const now = new Date();
+
+            elements.forEach(el => {
+                const admissionTime = new Date(el.getAttribute('data-admission-time'));
+                const diffMs = now - admissionTime;
+                
+                if (diffMs > 0) {
+                    const diffHrs = Math.floor(diffMs / (1000 * 60 * 60));
+                    const days = Math.floor(diffHrs / 24);
+                    const hours = diffHrs % 24;
+
+                    let display = "";
+                    if (days > 0) {
+                        display = `${days}d ${hours}h`;
+                    } else if (hours > 0) {
+                        display = `${hours}h`;
+                    } else {
+                        display = "< 1h";
+                    }
+                    el.textContent = display;
+                }
+            });
+        }
+
+        // Run immediately and then every 60 seconds
+        updateStayDurations();
+        setInterval(updateStayDurations, 60000);
+    </script>
+}

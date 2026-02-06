@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "User Profile";
+}
+
+<div class="launch-content">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="glass-card" style="padding:40px; text-align:center;">
+                
+                <div style="width:100px; height:100px; background:var(--primary); color:white; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:3rem; font-weight:700; margin:0 auto 20px;">
+                    @(User.Identity?.Name?.Substring(0, 1).ToUpper() ?? "U")
+                </div>
+
+                <h2 style="font-family:var(--font-heading); color:var(--text-main); margin-bottom:5px;">@User.Identity?.Name</h2>
+                
+                <p style="color:var(--text-muted); font-size:1rem; margin-bottom:30px;">
+                     @(User.IsInRole("Admin") ? "Administrator" : "Staff Member")
+                </p>
+
+                <div style="text-align:left; background:rgba(0,0,0,0.03); border-radius:15px; padding:20px;">
+                    <div style="margin-bottom:15px;">
+                        <label style="color:var(--text-muted); font-size:0.85rem; display:block;">Full Name</label>
+                        <div style="font-weight:600; font-size:1.1rem; color:var(--text-main);">@User.Identity?.Name</div>
+                    </div>
+                    
+                    <div style="margin-bottom:15px;">
+                         <label style="color:var(--text-muted); font-size:0.85rem; display:block;">Role</label>
+                         <div style="font-weight:600; font-size:1.1rem; color:var(--text-main);">
+                             @User.Claims.FirstOrDefault(c => c.Type == System.Security.Claims.ClaimTypes.Role)?.Value
+                         </div>
+                    </div>
+
+                    <div>
+                         <label style="color:var(--text-muted); font-size:0.85rem; display:block;">System Access</label>
+                         <div style="font-weight:600; font-size:1.1rem; color:var(--accent-success);">
+                             <i class="fa-solid fa-check-circle"></i> Active
+                         </div>
+                    </div>
+                </div>
+
+                <div style="margin-top:30px;">
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="btn-primary" style="background:var(--accent-1); width:100%;">
+                            <i class="fa-solid fa-power-off"></i> Sign Out
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

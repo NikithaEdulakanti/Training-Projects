@@ -1,0 +1,163 @@
+@model HospitalBedManagement.ViewModels.DashboardViewModel
+@using System.Linq
+@{
+    ViewData["Title"] = "Interactive Floor Map";
+}
+
+<div class="launch-content">
+    <div class="page-header-simple">
+        <h1><i class="fa-solid fa-map-location-dot"></i> Hospital Floor Map</h1>
+        <p>Real-time visual representation. <strong>Drag and drop</strong> to transfer patients.</p>
+    </div>
+
+    @if (!Model.Beds.Any())
+    {
+        <div class="empty-state">
+            <i class="fa-solid fa-layer-group"></i>
+            <h3>No Bed Data</h3>
+            <p>The system has no beds configured. Please contact administration.</p>
+        </div>
+    }
+    else
+    {
+        var groupedBeds = Model.Beds.GroupBy(b => b.Ward).OrderBy(g => g.Key);
+
+        <div class="floor-map-container" style="display:flex; flex-direction:column; gap:40px; margin-top:20px;">
+            @foreach (var wardGroup in groupedBeds)
+            {
+                <div class="ward-section">
+                    <h3 style="color:var(--primary-dark); border-bottom:1px solid var(--border-glass); padding-bottom:10px; margin-bottom:20px; display:flex; align-items:center; gap:10px;">
+                        <i class="fa-solid fa-building-user" style="color:var(--primary);"></i> 
+                        @wardGroup.Key Ward
+                        <span class="badge" style="font-size:0.8rem; background:var(--bg-glass); color:var(--text-muted);">@wardGroup.Count() Units</span>
+                    </h3>
+
+                    <div class="bed-grid" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap:20px;">
+                        @foreach (var bed in wardGroup.OrderBy(b => b.BedNumber))
+                        {
+                            var statusClass = bed.Status.ToString().ToLower(); 
+                            var admission = Model.ActiveAdmissions.FirstOrDefault(a => a.BedId == bed.Id);
+                            var colorVar = "var(--accent-success)";
+                            var icon = "fa-bed";
+                            var opacity = "1";
+                            bool isDraggable = false;
+                            string dropHandler = "";
+
+                            if (bed.Status == HospitalBedManagement.Models.BedStatus.Occupied) 
+                            { 
+                                colorVar = "var(--primary)"; 
+                                icon = "fa-user-injured";
+                                isDraggable = true;
+                            }
+                            else if (bed.Status == HospitalBedManagement.Models.BedStatus.Available)
+                            {
+                                dropHandler = "ondragover='allowDrop(event)' ondrop='drop(event, " + bed.Id + ")'";
+                            }
+                            else if (bed.Status == HospitalBedManagement.Models.BedStatus.Cleaning) 
+                            { 
+                                colorVar = "var(--accent-2)"; 
+                                icon = "fa-broom";
+                            }
+                            else if (bed.Status == HospitalBedManagement.Models.BedStatus.Maintenance) 
+                            { 
+                                colorVar = "var(--accent-3)"; 
+                                icon = "fa-screwdriver-wrench";
+                                opacity = "0.7";
+                            }
+
+                            <!-- BED CARD -->
+                            <div class="bed-card-mini tilt-card" 
+                                 id="bed-@bed.Id"
+                                 onclick="showBedDetails(@bed.Id)"
+                                 draggable="@isDraggable.ToString().ToLower()"
+                                 ondragstart="@(isDraggable ? $"drag(event, {admission?.PatientId ?? 0}, {bed.Id})" : "")"
+                                 @Html.Raw(dropHandler)
+                                 style="
+                                    background: rgba(255,255,255,0.05); 
+                                    border: 1px solid rgba(255,255,255,0.1); 
+                                    border-radius:12px; 
+                                    padding:15px; 
+                                    text-align:center; 
+                                    cursor:@(isDraggable ? "grab" : "pointer"); 
+                                    transition:all 0.3s;
+                                    position:relative; 
+                                    overflow:hidden;
+                                    opacity: @opacity;
+                                 "
+                                 onmouseover="this.style.background='rgba(255,255,255,0.1)'; this.style.transform='translateY(-5px)';"
+                                 onmouseout="this.style.background='rgba(255,255,255,0.05)'; this.style.transform='translateY(0)';"
+                             >
+                                <div style="position:absolute; top:0; left:0; width:4px; height:100%; background:@colorVar;"></div>
+                                
+                                <i class="fa-solid @icon" style="font-size:1.8rem; color:@colorVar; margin-bottom:10px;"></i>
+                                <div style="font-family:'Outfit'; font-weight:700; color:var(--text-main);">@bed.BedNumber</div>
+                                
+                                @if(admission != null)
+                                {
+                                    <div style="font-size:0.75rem; color:var(--text-muted); margin-top:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                                        @admission.Patient?.Name
+                                    </div>
+                                    <div style="font-size:0.7rem; color:@colorVar; font-weight:600;">OCCUPIED</div>
+                                }
+                                else
+                                {
+                                    <div style="font-size:0.7rem; color:var(--text-muted); margin-top:5px;">@bed.Status</div>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        window.allBeds = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Beds, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+        window.allAdmissions = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ActiveAdmissions, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+
+        function drag(ev, patientId, fromBedId) {
+            ev.dataTransfer.setData("patientId", patientId);
+            ev.dataTransfer.setData("fromBedId", fromBedId);
+        }
+
+        function allowDrop(ev) {
+            ev.preventDefault();
+            // detailed visual feedback could go here
+        }
+
+        function drop(ev, targetBedId) {
+            ev.preventDefault();
+            var patientId = ev.dataTransfer.getData("patientId");
+            var fromBedId = ev.dataTransfer.getData("fromBedId");
+
+            if (fromBedId == targetBedId) return;
+
+            if (confirm("Transfer patient to Bed #" + getBedNum(targetBedId) + "?")) {
+                 $.post('/Admissions/Transfer', { patientId: patientId, targetBedId: targetBedId })
+                    .done(function (data) {
+                        if (data.success) {
+                            // SignalR will update the UI, but we can do a quick reload or manual update if needed
+                            // For simplicity, let SignalR handle it via app.js
+                        } else {
+                            alert(data.message);
+                        }
+                    });
+            }
+        }
+        
+        function getBedNum(id) {
+            const b = window.allBeds.find(x => x.id === id);
+            return b ? b.bedNumber : id;
+        }
+
+        function showBedDetails(bedId) {
+            if(window.openBedDetails) {
+                 window.openBedDetails(bedId);
+            } else {
+               // Standard modal show logic ... (fallback)
+            }
+        }
+    </script>
+}

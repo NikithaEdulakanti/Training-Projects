@@ -1,0 +1,303 @@
+@model HospitalBedManagement.Models.Admission
+@{
+    Layout = null;
+    var hospitalName = "MediFlow General Hospital";
+    var address = "123 Healthcare Blvd, Medical District";
+    var contact = "+1 (555) 0123-4567";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discharge Summary - @Model.Patient.Name</title>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .a4-page {
+            background: white;
+            width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            padding: 20mm;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            box-sizing: border-box;
+            position: relative;
+        }
+        @@media print {
+            body { background: white; padding: 0; }
+            .a4-page { box-shadow: none; width: 100%; margin: 0; padding: 15mm; }
+            .no-print { display: none !important; }
+        }
+
+        /* Header */
+        header {
+            border-bottom: 2px solid #0f172a;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .hospital-brand h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 24px;
+            margin: 0 0 5px 0;
+            color: #0f172a;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .hospital-brand p {
+            margin: 0;
+            font-size: 11px;
+            color: #64748b;
+        }
+        .doc-title {
+            text-align: right;
+        }
+        .doc-title h2 {
+            font-size: 18px;
+            margin: 0;
+            color: #0f172a;
+            text-transform: uppercase;
+        }
+        .doc-title .ref-no {
+            font-size: 12px;
+            color: #64748b;
+            margin-top: 5px;
+        }
+
+        /* Sections */
+        .section {
+            margin-bottom: 25px;
+        }
+        .section-title {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #64748b;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 5px;
+            margin-bottom: 10px;
+        }
+
+        /* Grids */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        .info-item label {
+            display: block;
+            font-size: 10px;
+            color: #64748b;
+            margin-bottom: 2px;
+            text-transform: uppercase;
+        }
+        .info-item span {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        /* Content */
+        .clinical-text {
+            font-size: 13px;
+            line-height: 1.6;
+            text-align: justify;
+        }
+        
+        .diagnosis-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .diagnosis-box strong {
+            display: block;
+            margin-bottom: 5px;
+            color: #0f172a;
+        }
+
+        /* Footer */
+        .footer-sigs {
+            margin-top: 60px;
+            display: flex;
+            justify-content: space-between;
+        }
+        .sig-block {
+            width: 40%;
+            border-top: 1px solid #333;
+            padding-top: 10px;
+            text-align: center;
+        }
+        .sig-block p {
+            font-size: 12px;
+            margin: 5px 0 0;
+        }
+
+        /* Buttons */
+        .toolbar {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            gap: 10px;
+        }
+        .btn {
+            background: #0f172a;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .btn:hover { background: #334155; }
+        .btn-print { background: #0d9488; }
+    </style>
+</head>
+<body>
+
+    <div class="toolbar no-print">
+        <a href="javascript:history.back()" class="btn">Back</a>
+        <button onclick="window.print()" class="btn btn-print">🖨️ Print Summary</button>
+    </div>
+
+    <div class="a4-page">
+        <header>
+            <div class="hospital-brand">
+                <h1>@hospitalName</h1>
+                <p>@address</p>
+                <p>Department of Internal Medicine</p>
+            </div>
+            <div class="doc-title">
+                <h2>Discharge Summary</h2>
+                <div class="ref-no">ADM #: @Model.Id.ToString("D6")</div>
+                <div class="ref-no">Date: @DateTime.Now.ToString("dd MMM yyyy")</div>
+            </div>
+        </header>
+
+        <!-- PATIENT DEMOGRAPHICS -->
+        <div class="section">
+            <div class="section-title">Patient Demographics</div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <label>Patient Name</label>
+                    <span>@Model.Patient.Name</span>
+                </div>
+                <div class="info-item">
+                    <label>Official ID (MRN)</label>
+                    <span>@(string.IsNullOrEmpty(Model.Patient.OfficialId) ? "N/A" : Model.Patient.OfficialId)</span>
+                </div>
+                <div class="info-item">
+                    <label>Age / Gender</label>
+                    <span>@Model.Patient.Age Yrs / @Model.Patient.Gender</span>
+                </div>
+                <div class="info-item">
+                    <label>Contact</label>
+                    <span>--</span> <!-- Placeholder -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ADMISSION DETAILS -->
+        <div class="section">
+            <div class="section-title">Admission Details</div>
+            <div class="info-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+                 <div class="info-item">
+                    <label>Admission Date</label>
+                    <span>@Model.AdmissionDate.ToString("dd MMM yyyy, HH:mm")</span>
+                </div>
+                <div class="info-item">
+                    <label>Discharge Date</label>
+                    <span>@(Model.ActualDischargeDate.HasValue ? Model.ActualDischargeDate.Value.ToString("dd MMM yyyy, HH:mm") : "Pending")</span>
+                </div>
+                 <div class="info-item">
+                    <label>Ward / Bed</label>
+                    <span>@Model.Bed.Ward / @Model.Bed.BedNumber</span>
+                </div>
+            </div>
+             <div class="info-grid" style="margin-top:10px;">
+                <div class="info-item">
+                    <label>Attending Physician</label>
+                    <span>@(string.IsNullOrEmpty(Model.AssignedDoctor) ? "Dr. General Physician" : Model.AssignedDoctor)</span>
+                </div>
+                <div class="info-item">
+                    <label>Primary Nurse</label>
+                    <span>@(string.IsNullOrEmpty(Model.AssignedNurse) ? "Staff Nurse" : Model.AssignedNurse)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CLINICAL SUMMARY -->
+        <div class="section">
+            <div class="section-title">Clinical Summary</div>
+            <div class="diagnosis-box">
+                <strong>Final Diagnosis:</strong>
+                <span class="clinical-text">@Model.Patient.MedicalCondition</span>
+            </div>
+            
+            <div style="margin-top:15px;">
+                <label style="font-size:10px; font-weight:700; color:#64748b; text-transform:uppercase;">Course in Hospital:</label>
+                <p class="clinical-text">
+                    Patient admitted with checked symptoms. Vitals monitored periodically. 
+                    Treatment administered as per protocol. Condition stable upon discharge.
+                    <!-- This would be dynamic in a real app -->
+                </p>
+            </div>
+        </div>
+
+        <!-- INSTRUCTIONS -->
+        <div class="section">
+            <div class="section-title">Discharge Instructions</div>
+             <div class="info-grid">
+                <div class="info-item">
+                    <label>Medications</label>
+                     <p class="clinical-text" style="margin-top:0;">
+                        1. Continue prescribed medication.<br>
+                        2. Review with GP in 7 days.
+                    </p>
+                </div>
+                <div class="info-item">
+                    <label>Dietary Restrictions</label>
+                    <span style="font-size:13px;">Normal Diet</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer-sigs">
+            <div class="sig-block">
+                <div style="height:40px;"></div> <!-- Space for signature -->
+                <p><strong>@(string.IsNullOrEmpty(Model.AssignedDoctor) ? "Attending Physician" : Model.AssignedDoctor)</strong></p>
+                <p style="color:#64748b;">Signature & Stamp</p>
+            </div>
+            <div class="sig-block">
+                <div style="height:40px;"></div>
+                <p><strong>Medical Superintendent</strong></p>
+                <p style="color:#64748b;">MediFlow General Hospital</p>
+            </div>
+        </div>
+        
+        <div style="margin-top:40px; text-align:center; font-size:10px; color:#94a3b8;">
+            Generated by MediFlow Hospital Management System on @DateTime.Now.ToString("F")
+        </div>
+
+    </div>
+</body>
+</html>

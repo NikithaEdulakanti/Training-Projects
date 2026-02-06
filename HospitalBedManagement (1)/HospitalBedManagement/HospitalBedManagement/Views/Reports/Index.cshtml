@@ -1,0 +1,137 @@
+@model HospitalBedManagement.ViewModels.AnalyticsViewModel
+
+@{
+    ViewData["Title"] = "Analytics Dashboard";
+}
+
+<div class="launch-content">
+    <div class="page-header-simple">
+        <h1><i class="fa-solid fa-chart-line"></i> Operational Analytics</h1>
+        <p>Real-time insights into hospital capacity and performance.</p>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="stats-grid" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:20px; margin-bottom:30px;">
+        <div class="stat-card glass-card">
+            <h4>Occupancy Rate</h4>
+            <div class="stat-value" style="color:var(--primary);">@Model.OccupancyRate%</div>
+            <div class="stat-sub">@Model.OccupiedBeds / @Model.TotalBeds Beds</div>
+        </div>
+        <div class="stat-card glass-card">
+            <h4>Available Beds</h4>
+            <div class="stat-value" style="color:var(--accent-success);">@Model.AvailableBeds</div>
+            <div class="stat-sub">Ready for admission</div>
+        </div>
+        <div class="stat-card glass-card">
+            <h4>Admissions Today</h4>
+            <div class="stat-value" style="color:var(--text-main);">@ViewData["StaffEfficiencyScore"]</div>
+            <div class="stat-sub">Recent activity</div>
+        </div>
+        <div class="stat-card glass-card">
+            <h4>Avg Length of Stay</h4>
+            <div class="stat-value" style="color:var(--accent-2);">@ViewData["AvgTurnaroundTime"]</div>
+            <div class="stat-sub">Patient retention</div>
+        </div>
+    </div>
+
+    <!-- Charts Row 1 -->
+    <div class="charts-row" style="display:grid; grid-template-columns: 2fr 1fr; gap:20px; margin-bottom:30px;">
+        <!-- Line Chart -->
+        <div class="glass-card chart-container" style="padding:20px;">
+            <h3 class="chart-title">Admissions Trend (Last 7 Days)</h3>
+            <canvas id="trendChart"></canvas>
+        </div>
+        
+        <!-- Doughnut Chart -->
+        <div class="glass-card chart-container" style="padding:20px;">
+            <h3 class="chart-title">Ward Distribution</h3>
+            <canvas id="wardChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // --- Data from Server ---
+    const trendLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.TrendLabels));
+    const trendData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.AdmissionsTrendData));
+    
+    const wardLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.WardLabels));
+    const wardData = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.WardOccupancyData));
+
+    // --- Trend Chart ---
+    const ctxTrend = document.getElementById('trendChart').getContext('2d');
+    new Chart(ctxTrend, {
+        type: 'line',
+        data: {
+            labels: trendLabels,
+            datasets: [{
+                label: 'Admissions',
+                data: trendData,
+                borderColor: '#4f46e5',
+                backgroundColor: 'rgba(79, 70, 229, 0.1)',
+                borderWidth: 3,
+                tension: 0.4,
+                fill: true,
+                pointBackgroundColor: '#4f46e5',
+                pointRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: { beginAtZero: true, grid: { color: 'rgba(255,255,255,0.05)' } },
+                x: { grid: { display: false } }
+            }
+        }
+    });
+
+    // --- Ward Chart ---
+    const ctxWard = document.getElementById('wardChart').getContext('2d');
+    new Chart(ctxWard, {
+        type: 'doughnut',
+        data: {
+            labels: wardLabels,
+            datasets: [{
+                data: wardData,
+                backgroundColor: [
+                    '#4f46e5',
+                    '#ec4899',
+                    '#10b981',
+                    '#f59e0b',
+                    '#6366f1'
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            cutout: '70%',
+            plugins: {
+                legend: { position: 'bottom', labels: { color: '#94a3b8' } }
+            }
+        }
+    });
+</script>
+
+<style>
+    .stat-value {
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin: 10px 0;
+    }
+    .stat-sub {
+        color: var(--text-muted);
+        font-size: 0.9rem;
+    }
+    .chart-title {
+        margin-bottom: 20px;
+        color: var(--text-main);
+        font-size: 1.1rem;
+    }
+</style>

@@ -1,0 +1,46 @@
+@using HospitalBedManagement.Models
+@model HospitalBedManagement.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Live Beds";
+}
+
+<section id="liveBeds" class="view-section active">
+    <div class="ward-zones-container">
+        @foreach (var wardGroup in Model.Beds.Where(b => b.Status != BedStatus.Maintenance).GroupBy(b => b.Ward).OrderBy(g => g.Key))
+        {
+            <div class="ward-block glass-card">
+                <div class="ward-info">
+                    <h2>@wardGroup.Key</h2>
+                    <span class="vacancy-tag">@wardGroup.Count(b => b.Status == BedStatus.Available) Vacant</span>
+                </div>
+                <div class="bed-grid-simple">
+                    @foreach (var bed in wardGroup)
+                    {
+                        var statusClass = bed.Status switch
+                        {
+                            BedStatus.Available => "is-available",
+                            BedStatus.Occupied => "is-occupied",
+                            BedStatus.Cleaning => "is-cleaning",
+                            BedStatus.Maintenance => "is-maintenance",
+                            _ => "is-occupied"
+                        };
+                        <div class="bed-item @statusClass" onclick="openBedDetails(@bed.Id)">
+                            <div class="bed-number">@bed.BedNumber</div>
+                            <div class="bed-label">@bed.Status.ToString()</div>
+                            
+
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        // Ensure SignalR data is initialized if needed
+        window.allBeds = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Beds, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+        window.allAdmissions = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ActiveAdmissions, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+    </script>
+}

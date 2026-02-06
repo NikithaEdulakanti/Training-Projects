@@ -1,0 +1,13 @@
+  Determining projects to restore...
+  Restored D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj (in 1.21 sec).
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Services\ResilientHospitalService.cs(27,18): error CS1513: } expected [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+
+Build FAILED.
+
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Services\ResilientHospitalService.cs(27,18): error CS1513: } expected [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+    0 Warning(s)
+    1 Error(s)
+
+Time Elapsed 00:00:04.69
+
+Workload updates are available. Run `dotnet workload list` for more information.

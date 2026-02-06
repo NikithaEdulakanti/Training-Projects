@@ -1,0 +1,45 @@
+@using HospitalBedManagement.Models
+@model HospitalBedManagement.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Waiting List";
+}
+
+<section id="waitingList" class="view-section active">
+    <div class="content-card glass-card">
+        <table class="simple-table">
+            <thead>
+                <tr>
+                    <th>Priority</th>
+                    <th>Patient Identification</th>
+                    <th>Medical Status</th>
+                    <th>Bed Location</th>
+                    <th>Time in Queue</th>
+                    <th>Allocation</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var entry in Model.WaitingList)
+                {
+                    <tr>
+                        <td>
+                            @if(entry.PriorityScore >= 10) { <span class="tag-critical">CRITICAL</span> } 
+                            else { <span class="tag-normal">ROUTINE</span> }
+                        </td>
+                        <td><span style="font-weight:600;">@entry.PatientName</span></td>
+                        <td><span style="color:var(--text-muted);">@entry.MedicalCondition</span></td>
+                        <td>@entry.BedLocation</td>
+                        <td>@entry.AddedDate.ToString("g")</td>
+                        <td><button class="btn-primary btn-sml" style="background:var(--primary-glow); color:var(--primary-bright); border:1px solid var(--border-active);" onclick="openPromote(@entry.Id)">ALLOCATE UNIT</button></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        window.allBeds = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Beds, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+        window.waitingList = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.WaitingList, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+    </script>
+}

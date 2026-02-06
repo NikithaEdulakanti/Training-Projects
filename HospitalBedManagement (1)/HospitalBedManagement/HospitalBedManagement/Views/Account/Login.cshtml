@@ -1,0 +1,224 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "Professional Login";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediFlow - Clinical Access</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0d9488;
+            --primary-dark: #0f766e;
+            --slate-900: #0f172a;
+            --slate-50: #f8fafc;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            display: flex;
+            background: var(--slate-50);
+        }
+        
+        .login-split {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* IMAGE SIDE */
+        .brand-side {
+            flex: 1.5;
+            position: relative;
+            background: black;
+            overflow: hidden;
+        }
+        
+        .brand-side img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.85;
+        }
+        
+        .brand-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.8), rgba(13, 148, 136, 0.2));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 60px;
+            color: white;
+        }
+        
+        .brand-overlay h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+        
+        .brand-overlay p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+        
+        /* FORM SIDE */
+        .form-side {
+            flex: 1;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            max-width: 600px;
+            position: relative;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+        }
+        
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .logo-mark {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: white;
+            box-shadow: 0 4px 10px rgba(13, 148, 136, 0.3);
+        }
+        
+        h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2rem;
+            color: var(--slate-900);
+            margin-bottom: 10px;
+        }
+        
+        .sub-text {
+            color: #64748b;
+            margin-bottom: 40px;
+        }
+        
+        .input-group {
+            margin-bottom: 25px;
+        }
+        
+        .input-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 8px;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.2s;
+            background: #f8fafc;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.1);
+        }
+        
+        .btn-login {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            margin-top: 10px;
+        }
+        
+        .btn-login:hover {
+            background: var(--primary-dark);
+        }
+        
+        .alert-error {
+            background: #fef2f2;
+            border: 1px solid #fee2e2;
+            color: #ef4444;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-split">
+        <div class="brand-side">
+            <img src="~/images/hospital-hero-modern.png" alt="Hospital Lobby">
+            <div class="brand-overlay">
+                <h1>MediFlow</h1>
+                <p>Advanced Clinical Bed Management System. Optimizing patient flow and resource allocation with real-time intelligence.</p>
+            </div>
+        </div>
+        
+        <div class="form-side">
+            <div class="login-card">
+                <div class="logo-mark">🏥</div>
+                <h2>Welcome Back</h2>
+                <p class="sub-text">Please sign in to your authorized account.</p>
+                
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert-error">@ViewBag.Error</div>
+                }
+                
+                <form asp-action="Login" method="post">
+                    @if (ViewBag.ReturnUrl != null)
+                    {
+                        <input type="hidden" name="returnUrl" value="@ViewBag.ReturnUrl" />
+                    }
+                    <div class="input-group">
+                        <label>Username</label>
+                        <input type="text" name="username" placeholder="e.g. admin" required autofocus>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" name="password" placeholder="••••••••" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-login">Secure Login Web</button>
+                    
+                    <p style="margin-top: 20px; font-size: 0.8rem; color: #94a3b8; text-align: center;">
+                        &copy; 2026 MediFlow Systems. Authorized Personnel Only.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,207 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{303151AF-826E-4707-9C3D-B0596735278A}|ClinicRBAC\\ClinicRBAC.csproj|c:\\edulakanti nikitha projects\\clinicrbac\\clinicrbac\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{303151AF-826E-4707-9C3D-B0596735278A}|ClinicRBAC\\ClinicRBAC.csproj|solutionrelative:clinicrbac\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{303151AF-826E-4707-9C3D-B0596735278A}|ClinicRBAC\\ClinicRBAC.csproj|c:\\edulakanti nikitha projects\\clinicrbac\\clinicrbac\\pages\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{303151AF-826E-4707-9C3D-B0596735278A}|ClinicRBAC\\ClinicRBAC.csproj|solutionrelative:clinicrbac\\pages\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{303151AF-826E-4707-9C3D-B0596735278A}|ClinicRBAC\\ClinicRBAC.csproj|c:\\edulakanti nikitha projects\\clinicrbac\\clinicrbac\\pages\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{303151AF-826E-4707-9C3D-B0596735278A}|ClinicRBAC\\ClinicRBAC.csproj|solutionrelative:clinicrbac\\pages\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\Migrations\\20260113065350_InitialIdentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:ClinicRBAC\\Migrations\\20260113065350_InitialIdentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{303151AF-826E-4707-9C3D-B0596735278A}|ClinicRBAC\\ClinicRBAC.csproj|c:\\edulakanti nikitha projects\\clinicrbac\\clinicrbac\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{303151AF-826E-4707-9C3D-B0596735278A}|ClinicRBAC\\ClinicRBAC.csproj|solutionrelative:clinicrbac\\data\\applicationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{303151AF-826E-4707-9C3D-B0596735278A}|ClinicRBAC\\ClinicRBAC.csproj|c:\\edulakanti nikitha projects\\clinicrbac\\clinicrbac\\pages\\laborders.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{303151AF-826E-4707-9C3D-B0596735278A}|ClinicRBAC\\ClinicRBAC.csproj|solutionrelative:clinicrbac\\pages\\laborders.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{303151AF-826E-4707-9C3D-B0596735278A}|ClinicRBAC\\ClinicRBAC.csproj|c:\\edulakanti nikitha projects\\clinicrbac\\clinicrbac\\pages\\laborders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{303151AF-826E-4707-9C3D-B0596735278A}|ClinicRBAC\\ClinicRBAC.csproj|solutionrelative:clinicrbac\\pages\\laborders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{303151AF-826E-4707-9C3D-B0596735278A}|ClinicRBAC\\ClinicRBAC.csproj|c:\\edulakanti nikitha projects\\clinicrbac\\clinicrbac\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{303151AF-826E-4707-9C3D-B0596735278A}|ClinicRBAC\\ClinicRBAC.csproj|solutionrelative:clinicrbac\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{303151AF-826E-4707-9C3D-B0596735278A}|ClinicRBAC\\ClinicRBAC.csproj|c:\\edulakanti nikitha projects\\clinicrbac\\clinicrbac\\pages\\appointments.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{303151AF-826E-4707-9C3D-B0596735278A}|ClinicRBAC\\ClinicRBAC.csproj|solutionrelative:clinicrbac\\pages\\appointments.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{303151AF-826E-4707-9C3D-B0596735278A}|ClinicRBAC\\ClinicRBAC.csproj|c:\\edulakanti nikitha projects\\clinicrbac\\clinicrbac\\pages\\appointments.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{303151AF-826E-4707-9C3D-B0596735278A}|ClinicRBAC\\ClinicRBAC.csproj|solutionrelative:clinicrbac\\pages\\appointments.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{303151AF-826E-4707-9C3D-B0596735278A}|ClinicRBAC\\ClinicRBAC.csproj|c:\\edulakanti nikitha projects\\clinicrbac\\clinicrbac\\clinicrbac.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{303151AF-826E-4707-9C3D-B0596735278A}|ClinicRBAC\\ClinicRBAC.csproj|solutionrelative:clinicrbac\\clinicrbac.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "LabOrders.cshtml.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\Pages\\LabOrders.cshtml.cs",
+              "RelativeDocumentMoniker": "ClinicRBAC\\Pages\\LabOrders.cshtml.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\Pages\\LabOrders.cshtml.cs",
+              "RelativeToolTip": "ClinicRBAC\\Pages\\LabOrders.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-13T05:59:02.377Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\Pages\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "ClinicRBAC\\Pages\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\Pages\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "ClinicRBAC\\Pages\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-13T06:01:27.355Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\Program.cs",
+              "RelativeDocumentMoniker": "ClinicRBAC\\Program.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\Program.cs",
+              "RelativeToolTip": "ClinicRBAC\\Program.cs",
+              "ViewState": "AgIAAMoAAAAAAAAAAAAswIUAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-13T05:55:05.774Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "_LoginPartial.cshtml",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\Pages\\Shared\\_LoginPartial.cshtml",
+              "RelativeDocumentMoniker": "ClinicRBAC\\Pages\\Shared\\_LoginPartial.cshtml",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\Pages\\Shared\\_LoginPartial.cshtml",
+              "RelativeToolTip": "ClinicRBAC\\Pages\\Shared\\_LoginPartial.cshtml",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-13T06:20:55.91Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ApplicationDbContext.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\Data\\ApplicationDbContext.cs",
+              "RelativeDocumentMoniker": "ClinicRBAC\\Data\\ApplicationDbContext.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\Data\\ApplicationDbContext.cs",
+              "RelativeToolTip": "ClinicRBAC\\Data\\ApplicationDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-13T05:53:24.681Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "20260113065350_InitialIdentity.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\Migrations\\20260113065350_InitialIdentity.cs",
+              "RelativeDocumentMoniker": "ClinicRBAC\\Migrations\\20260113065350_InitialIdentity.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\Migrations\\20260113065350_InitialIdentity.cs",
+              "RelativeToolTip": "ClinicRBAC\\Migrations\\20260113065350_InitialIdentity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-13T06:53:51.097Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "LabOrders.cshtml",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\Pages\\LabOrders.cshtml",
+              "RelativeDocumentMoniker": "ClinicRBAC\\Pages\\LabOrders.cshtml",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\Pages\\LabOrders.cshtml",
+              "RelativeToolTip": "ClinicRBAC\\Pages\\LabOrders.cshtml",
+              "ViewState": "AgIAABQAAAAAAAAAAAAYwCEAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-13T05:58:41.049Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\appsettings.json",
+              "RelativeDocumentMoniker": "ClinicRBAC\\appsettings.json",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\appsettings.json",
+              "RelativeToolTip": "ClinicRBAC\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-01-13T05:52:05.946Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Appointments.cshtml.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\Pages\\Appointments.cshtml.cs",
+              "RelativeDocumentMoniker": "ClinicRBAC\\Pages\\Appointments.cshtml.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\Pages\\Appointments.cshtml.cs",
+              "RelativeToolTip": "ClinicRBAC\\Pages\\Appointments.cshtml.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-13T05:57:24.996Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Appointments.cshtml",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\Pages\\Appointments.cshtml",
+              "RelativeDocumentMoniker": "ClinicRBAC\\Pages\\Appointments.cshtml",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\Pages\\Appointments.cshtml",
+              "RelativeToolTip": "ClinicRBAC\\Pages\\Appointments.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-13T05:57:00.941Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ClinicRBAC",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\ClinicRBAC.csproj",
+              "RelativeDocumentMoniker": "ClinicRBAC\\ClinicRBAC.csproj",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\ClinicRBAC\\ClinicRBAC\\ClinicRBAC.csproj",
+              "RelativeToolTip": "ClinicRBAC\\ClinicRBAC.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-01-13T05:52:39.083Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

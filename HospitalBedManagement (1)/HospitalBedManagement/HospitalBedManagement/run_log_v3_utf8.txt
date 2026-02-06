@@ -1,0 +1,27 @@
+Using launch settings from D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Properties\launchSettings.json...
+Building...
+C:\Program Files\dotnet\sdk\9.0.304\Sdks\Microsoft.NET.Sdk.StaticWebAssets\targets\Microsoft.NET.Sdk.StaticWebAssets.targets(679,5): error : System.IO.IOException: The process cannot access the file 'D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\obj\Debug\net8.0\rpswa.dswa.cache.json' because it is being used by another process. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+C:\Program Files\dotnet\sdk\9.0.304\Sdks\Microsoft.NET.Sdk.StaticWebAssets\targets\Microsoft.NET.Sdk.StaticWebAssets.targets(679,5): error :    at Microsoft.Win32.SafeHandles.SafeFileHandle.CreateFile(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options) [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+C:\Program Files\dotnet\sdk\9.0.304\Sdks\Microsoft.NET.Sdk.StaticWebAssets\targets\Microsoft.NET.Sdk.StaticWebAssets.targets(679,5): error :    at Microsoft.Win32.SafeHandles.SafeFileHandle.Open(String fullPath, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode) [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+C:\Program Files\dotnet\sdk\9.0.304\Sdks\Microsoft.NET.Sdk.StaticWebAssets\targets\Microsoft.NET.Sdk.StaticWebAssets.targets(679,5): error :    at System.IO.Strategies.OSFileStreamStrategy..ctor(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode) [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+C:\Program Files\dotnet\sdk\9.0.304\Sdks\Microsoft.NET.Sdk.StaticWebAssets\targets\Microsoft.NET.Sdk.StaticWebAssets.targets(679,5): error :    at System.IO.Strategies.FileStreamHelpers.ChooseStrategyCore(String path, FileMode mode, FileAccess access, FileShare share, FileOptions options, Int64 preallocationSize, Nullable`1 unixCreateMode) [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+C:\Program Files\dotnet\sdk\9.0.304\Sdks\Microsoft.NET.Sdk.StaticWebAssets\targets\Microsoft.NET.Sdk.StaticWebAssets.targets(679,5): error :    at System.IO.File.OpenWrite(String path) [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+C:\Program Files\dotnet\sdk\9.0.304\Sdks\Microsoft.NET.Sdk.StaticWebAssets\targets\Microsoft.NET.Sdk.StaticWebAssets.targets(679,5): error :    at Microsoft.AspNetCore.StaticWebAssets.Tasks.DefineStaticWebAssets.DefineStaticWebAssetsCache.WriteCacheManifest() [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+C:\Program Files\dotnet\sdk\9.0.304\Sdks\Microsoft.NET.Sdk.StaticWebAssets\targets\Microsoft.NET.Sdk.StaticWebAssets.targets(679,5): error :    at Microsoft.AspNetCore.StaticWebAssets.Tasks.DefineStaticWebAssets.Execute() [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+dotnet : 
+At line:1 char:1
++ dotnet run > 
+run_log_v3.txt 2>&1
++ ~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~
+    + CategoryInfo        
+      : NotSpe    cified: 
+(:String    ) [], 
+RemoteExce    ption
+    + FullyQualified    
+ErrorId : Native    
+CommandError
+ 
+The build failed. Fix the 
+build errors and run 
+again.

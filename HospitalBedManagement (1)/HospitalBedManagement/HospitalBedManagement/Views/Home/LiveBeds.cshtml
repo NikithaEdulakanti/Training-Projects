@@ -1,0 +1,180 @@
+@using HospitalBedManagement.Models
+@model HospitalBedManagement.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Live Bed Status";
+}
+
+<div class="launch-content">
+    <div class="page-header-simple" style="display:flex; justify-content:space-between; align-items:center;">
+        <div>
+            <h1 style="font-family:'Outfit'; font-size:1.8rem; color:var(--primary-dark); text-shadow: 1px 1px 0 rgba(255,255,255,0.8);">Real-time Bed Status</h1>
+            <p style="color:var(--text-muted);">Live monitoring of occupancy and cleaner status across all wards.</p>
+        </div>
+        <!-- Surge Control removed (Exists in Header) -->
+
+    </div>
+
+    <!-- WARD ZONES -->
+    <div class="ward-zones-container" style="margin-top:24px;">
+        @foreach (var wardGroup in Model.Beds.GroupBy(b => b.Ward).OrderBy(g => g.Key))
+        {
+            <div class="ward-block glass-card">
+                <div class="ward-info">
+                    <h2 style="font-family:'Outfit'; margin-bottom:0; color:var(--primary-dark);">@wardGroup.Key</h2>
+                    <span class="status-badge status-available" style="background:var(--bg-base); color:var(--accent-success); border:1px solid rgba(255,255,255,0.6); box-shadow:var(--shadow-out); padding:5px 15px; border-radius:20px; font-weight:700; font-size:0.85rem;">
+                         <i class="fa-solid fa-check" style="margin-right:5px;"></i>
+                        @wardGroup.Count(b => b.Status == BedStatus.Available) / @wardGroup.Count() Available
+                    </span>
+                </div>
+                
+                <div class="bed-grid-simple">
+                    @foreach (var bed in wardGroup.OrderBy(b => b.BedNumber))
+                    {
+                        var adm = Model.ActiveAdmissions.FirstOrDefault(a => a.BedId == bed.Id && !a.IsDischarged);
+                        var condition = adm?.Patient?.MedicalCondition ?? "";
+
+                        var statusClass = bed.Status switch
+                        {
+                            BedStatus.Available => "is-available",
+                            BedStatus.Occupied => "is-occupied",
+                            BedStatus.Cleaning => "is-cleaning",
+                            BedStatus.Maintenance => "is-maintenance",
+                            _ => "is-occupied"
+                        };
+                        var isInteractive = bed.Status != BedStatus.Cleaning && bed.Status != BedStatus.Maintenance;
+                        var clickHandler = isInteractive ? $"onclick=\"openBedDetails({bed.Id})\"" : "";
+                        var iconClass = bed.Status switch
+                        {
+                            BedStatus.Available => "fa-bed",
+                            BedStatus.Occupied => "fa-bed-pulse",
+                            BedStatus.Cleaning => "fa-broom",
+                            BedStatus.Maintenance => "fa-screwdriver-wrench",
+                            _ => "fa-bed"
+                        };
+                        
+                        <div class="bed-item @statusClass" @Html.Raw(clickHandler) data-condition="@condition" title="Bed @bed.BedNumber - @bed.Status" style="position:relative;">
+                            <i class="fa-solid @iconClass bed-icon-large"></i>
+                            <div class="bed-number">@bed.BedNumber</div>
+                            @if(!string.IsNullOrEmpty(condition))
+                            {
+                                <div style="font-size:0.6rem; color:var(--text-muted); position:absolute; bottom:2px; width:100%; text-align:center; overflow:hidden; white-space:nowrap; text-overflow:ellipsis;">
+                                    @condition
+                                </div>
+                            }
+
+                            <!-- Status orb added via CSS ::after -->
+                            
+                            @if (bed.Status == BedStatus.Occupied)
+                            {
+                                <button onclick="event.stopPropagation(); triggerNurseCall(@bed.Id, '@bed.BedNumber')" 
+                                        style="position:absolute; top:5px; right:5px; background:rgba(255,0,0,0.8); color:white; border:none; border-radius:50%; width:24px; height:24px; cursor:pointer; z-index:10;"
+                                        title="Call Nurse">
+                                    <i class="fa-solid fa-bell"></i>
+                                </button>
+                                
+                                // adm is already defined at the start of loop
+
+                                if (adm != null)
+                                {
+                                    <div class="bed-tooltip" style="z-index:100; box-shadow:var(--shadow-float);">
+                                        <div class="tooltip-header" style="background:var(--primary); color:white;">
+                                            <span class="patient-name"><i class="fa-solid fa-user"></i> @adm.Patient?.Name</span>
+                                        </div>
+                                        <div class="tooltip-body" style="background:var(--bg-base); color:var(--text-main);">
+                                            <div class="info-row">
+                                                <span class="label">Condition:</span>
+                                                <span class="value">@adm.Patient?.MedicalCondition</span>
+                                            </div>
+                                            <div class="info-row">
+                                                <span class="label">Admitted:</span>
+                                                <span class="value">@adm.AdmissionDate.ToString("MMM dd, HH:mm")</span>
+                                            </div>
+                                            @if(!string.IsNullOrEmpty(adm.AssignedDoctor)) {
+                                                <div class="info-row">
+                                                    <span class="label">Doctor:</span>
+                                                    <span class="value">@adm.AssignedDoctor</span>
+                                                </div>
+                                            }
+                                            @if(!string.IsNullOrEmpty(adm.AssignedNurse)) {
+                                                <div class="info-row">
+                                                    <span class="label">Nurse:</span>
+                                                    <span class="value">@adm.AssignedNurse</span>
+                                                </div>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .page-header-simple {
+        margin-bottom: 30px;
+        border-bottom: 2px solid rgba(255,255,255,0.5);
+        padding-bottom: 20px;
+    }
+    
+    .ward-zones-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+        gap: 30px;
+    }
+
+    .ward-block {
+        /* glass-card styles handled in css */
+    }
+
+    .ward-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .bed-grid-simple {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+        gap: 20px;
+    }
+
+    /* Surge Mode Toggle */
+    .switch-surge { position: relative; display: inline-block; width: 60px; height: 34px; }
+    .switch-surge input { opacity: 0; width: 0; height: 0; }
+    .slider-surge { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+    .slider-surge:before { position: absolute; content: ""; height: 26px; width: 26px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+    input:checked + .slider-surge { background-color: var(--accent-danger); }
+    input:checked + .slider-surge:before { transform: translateX(26px); }
+
+    /* Blink Animation */
+
+    @@keyframes blink-red {
+        0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); background-color: rgba(255, 0, 0, 0.2); }
+        50% { box-shadow: 0 0 0 10px rgba(255, 0, 0, 0); background-color: rgba(255, 0, 0, 0.5); }
+        100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); background-color: rgba(255, 0, 0, 0.2); }
+    }
+    .blink-surge {
+        animation: blink-red 1s infinite !important;
+        border: 3px solid red !important;
+        background-color: rgba(255, 0, 0, 0.1) !important;
+        transform: scale(1.05); /* Slight pulse size */
+    }
+</style>
+
+@section Scripts {
+    <script>
+        // Ensure SignalR data is initialized if needed
+        window.allBeds = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Beds, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+        window.allAdmissions = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ActiveAdmissions, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+
+        // Local scripts removed, using global app.js
+
+    </script>
+}

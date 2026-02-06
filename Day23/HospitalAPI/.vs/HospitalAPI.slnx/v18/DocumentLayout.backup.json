@@ -1,0 +1,232 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|c:\\edulakanti nikitha projects\\day 23\\hospitalapi\\hospitalapi\\controllers\\doctorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|solutionrelative:hospitalapi\\controllers\\doctorcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|c:\\edulakanti nikitha projects\\day 23\\hospitalapi\\hospitalapi\\controllers\\patientcontrolle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|solutionrelative:hospitalapi\\controllers\\patientcontrolle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|c:\\edulakanti nikitha projects\\day 23\\hospitalapi\\hospitalapi\\models\\patient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|solutionrelative:hospitalapi\\models\\patient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|c:\\edulakanti nikitha projects\\day 23\\hospitalapi\\hospitalapi\\middleware\\globalexceptionmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|solutionrelative:hospitalapi\\middleware\\globalexceptionmiddleware.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|c:\\edulakanti nikitha projects\\day 23\\hospitalapi\\hospitalapi\\models\\apierrorresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|solutionrelative:hospitalapi\\models\\apierrorresponse.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|c:\\edulakanti nikitha projects\\day 23\\hospitalapi\\hospitalapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|solutionrelative:hospitalapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|c:\\edulakanti nikitha projects\\day 23\\hospitalapi\\hospitalapi\\exceptions\\apiexception.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|solutionrelative:hospitalapi\\exceptions\\apiexception.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|c:\\edulakanti nikitha projects\\day 23\\hospitalapi\\hospitalapi\\hospitalapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|solutionrelative:hospitalapi\\hospitalapi.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|c:\\edulakanti nikitha projects\\day 23\\hospitalapi\\hospitalapi\\controllers\\appointmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|solutionrelative:hospitalapi\\controllers\\appointmentcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|c:\\edulakanti nikitha projects\\day 23\\hospitalapi\\hospitalapi\\models\\appointment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|solutionrelative:hospitalapi\\models\\appointment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|c:\\edulakanti nikitha projects\\day 23\\hospitalapi\\hospitalapi\\models\\pagedresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|solutionrelative:hospitalapi\\models\\pagedresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|c:\\edulakanti nikitha projects\\day 23\\hospitalapi\\hospitalapi\\models\\doctor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5422D414-9C2B-462F-990E-BE96EDD7934C}|HospitalApi\\HospitalApi.csproj|solutionrelative:hospitalapi\\models\\doctor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 10,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Program.cs",
+              "RelativeDocumentMoniker": "HospitalAPI\\Program.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Program.cs",
+              "RelativeToolTip": "HospitalAPI\\Program.cs",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAAAHIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-19T10:37:03.801Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "GlobalExceptionMiddleware.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Middleware\\GlobalExceptionMiddleware.cs",
+              "RelativeDocumentMoniker": "HospitalAPI\\Middleware\\GlobalExceptionMiddleware.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Middleware\\GlobalExceptionMiddleware.cs",
+              "RelativeToolTip": "HospitalAPI\\Middleware\\GlobalExceptionMiddleware.cs",
+              "ViewState": "AgIAAHoAAAAAAAAAAAAwwAgAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T06:16:29.001Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ApiErrorResponse.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Models\\ApiErrorResponse.cs",
+              "RelativeDocumentMoniker": "HospitalAPI\\Models\\ApiErrorResponse.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Models\\ApiErrorResponse.cs",
+              "RelativeToolTip": "HospitalAPI\\Models\\ApiErrorResponse.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAAAAcAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T06:10:01.472Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ApiException.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Exceptions\\ApiException.cs",
+              "RelativeDocumentMoniker": "HospitalAPI\\Exceptions\\ApiException.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Exceptions\\ApiException.cs",
+              "RelativeToolTip": "HospitalAPI\\Exceptions\\ApiException.cs",
+              "ViewState": "AgIAACUAAAAAAAAAAAAiwC0AAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-20T06:09:00.534Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "PagedResult.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Models\\PagedResult.cs",
+              "RelativeDocumentMoniker": "HospitalAPI\\Models\\PagedResult.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Models\\PagedResult.cs",
+              "RelativeToolTip": "HospitalAPI\\Models\\PagedResult.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-19T10:25:56.92Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "AppointmentController.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Controllers\\AppointmentController.cs",
+              "RelativeDocumentMoniker": "HospitalAPI\\Controllers\\AppointmentController.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Controllers\\AppointmentController.cs",
+              "RelativeToolTip": "HospitalAPI\\Controllers\\AppointmentController.cs",
+              "ViewState": "AgIAAE0AAAAAAAAAAAAwwHEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-19T09:24:25.346Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "Appointment.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Models\\Appointment.cs",
+              "RelativeDocumentMoniker": "HospitalAPI\\Models\\Appointment.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Models\\Appointment.cs",
+              "RelativeToolTip": "HospitalAPI\\Models\\Appointment.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAIwA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-19T09:17:50.657Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PatientControlle.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Controllers\\PatientControlle.cs",
+              "RelativeDocumentMoniker": "HospitalAPI\\Controllers\\PatientControlle.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Controllers\\PatientControlle.cs",
+              "RelativeToolTip": "HospitalAPI\\Controllers\\PatientControlle.cs",
+              "ViewState": "AgIAADcBAAAAAAAAAADgv0ABAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-19T08:51:07.264Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DoctorController.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Controllers\\DoctorController.cs",
+              "RelativeDocumentMoniker": "HospitalAPI\\Controllers\\DoctorController.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Controllers\\DoctorController.cs",
+              "RelativeToolTip": "HospitalAPI\\Controllers\\DoctorController.cs",
+              "ViewState": "AgIAAF0BAAAAAAAAAAAAAGABAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-19T08:50:19.615Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Patient.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Models\\Patient.cs",
+              "RelativeDocumentMoniker": "HospitalAPI\\Models\\Patient.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Models\\Patient.cs",
+              "RelativeToolTip": "HospitalAPI\\Models\\Patient.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-19T08:49:26.555Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Doctor.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Models\\Doctor.cs",
+              "RelativeDocumentMoniker": "HospitalAPI\\Models\\Doctor.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalAPI\\HospitalAPI\\Models\\Doctor.cs",
+              "RelativeToolTip": "HospitalAPI\\Models\\Doctor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-19T08:49:12.732Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "HospitalApi",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalApi\\HospitalApi\\HospitalApi.csproj",
+              "RelativeDocumentMoniker": "HospitalApi\\HospitalApi.csproj",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\day 23\\HospitalApi\\HospitalApi\\HospitalApi.csproj",
+              "RelativeToolTip": "HospitalApi\\HospitalApi.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-01-19T08:47:39.535Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

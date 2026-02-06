@@ -1,0 +1,39 @@
+@using HospitalBedManagement.Models
+@model HospitalBedManagement.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Discharged Patients";
+}
+
+<section id="dischargedList" class="view-section active">
+    <div class="content-card glass-card">
+        <table class="simple-table">
+            <thead>
+                <tr>
+                    <th>Patient Name</th>
+                    <th>Allocated Unit</th>
+                    <th>Intake Date</th>
+                    <th>Release Date</th>
+                    <th>Duration</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var adm in Model.DischargedAdmissions)
+                {
+                    <tr>
+                        <td><span style="font-weight:600;">@(adm.Patient?.Name ?? "N/A")</span></td>
+                        <td><span style="background:var(--bg-deep); border:1px solid var(--border-glass); padding:4px 8px; border-radius:6px; font-weight:700;">@(adm.Bed?.BedNumber ?? "N/A")</span></td>
+                        <td>@(adm.AdmissionDate.ToShortDateString())</td>
+                        <td>@(adm.ActualDischargeDate?.ToShortDateString() ?? "N/A")</td>
+                        <td><span style="color:var(--text-muted); font-weight:600;">@((adm.ActualDischargeDate?.Date - adm.AdmissionDate.Date)?.Days ?? 0) Days</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+@section Scripts {
+    <script>
+        window.allBeds = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Beds, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+        window.allAdmissions = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.DischargedAdmissions, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+    </script>
+}

@@ -1,0 +1,63 @@
+@model HospitalBedManagement.Models.Patient
+@{
+    ViewData["Title"] = "Patient Triage";
+}
+
+<div class="launch-content">
+    <div style="margin-bottom:20px;">
+        <a asp-action="Index" style="color:var(--text-muted); text-decoration:none;">
+            <i class="fa-solid fa-arrow-left"></i> Back to Queue
+        </a>
+    </div>
+
+    <div class="row">
+        <!-- Patient Info Card -->
+        <div class="col-md-4">
+            <div class="glass-card" style="padding:30px; text-align:center;">
+                <div style="width:80px; height:80px; background:var(--bg-deep); border-radius:50%; margin:0 auto 15px; display:flex; align-items:center; justify-content:center; font-size:2rem; color:var(--primary);">
+                    <i class="fa-solid fa-user"></i>
+                </div>
+                <h2 style="margin:0;">@Model.FirstName @Model.LastName</h2>
+                <div style="color:var(--text-muted); margin-bottom:20px;">@Model.OfficialId</div>
+
+                <div style="text-align:left; border-top:1px solid rgba(0,0,0,0.1); padding-top:15px;">
+                    <p><strong>Age:</strong> @Model.Age</p>
+                    <p><strong>Gender:</strong> @Model.Gender</p>
+                    <p><strong>Blood Group:</strong> @(Model.BloodGroup ?? "Unknown")</p>
+                    <p><strong>Phone:</strong> @(Model.Phone ?? "N/A")</p>
+                    <p><strong>Address:</strong> @(Model.Address ?? "N/A")</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clinical Form -->
+        <div class="col-md-8">
+            <div class="glass-card" style="padding:40px;">
+                <h2 style="font-family:'Outfit'; margin-bottom:25px;">Clinical Assessment</h2>
+                
+                <form asp-action="Triage" method="post">
+                    <input type="hidden" name="id" value="@Model.Id" />
+
+                    <div class="hc-form-group" style="margin-bottom:25px;">
+                        <label style="font-weight:600; display:block; margin-bottom:8px;">Diagnosis / Medical Condition</label>
+                        <textarea name="medicalCondition" class="hc-input" style="width:100%; height:120px;" placeholder="Enter clinical diagnosis..." required></textarea>
+                    </div>
+
+                    <div class="hc-form-group" style="margin-bottom:25px; padding:15px; background:rgba(239, 68, 68, 0.1); border-left:4px solid #ef4444; border-radius:4px;">
+                        <label style="font-weight:600; display:flex; align-items:center; gap:10px; cursor:pointer;">
+                            <input type="checkbox" name="isCritical" value="true" style="width:18px; height:18px;" />
+                            <span style="color:#ef4444;">CRITICAL CASE / EMERGENCY ADMISSION</span>
+                        </label>
+                        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:5px; margin-left:28px;">
+                            Checking this will trigger high-priority alerts and surge protocols.
+                        </p>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width:100%; padding:15px; font-size:1.1rem;">
+                        <i class="fa-solid fa-bed-pulse"></i> Request Admission
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,154 @@
+@{
+    ViewData["Title"] = "MediFlow Portal";
+    Layout = null; // Standalone page, no sidebar
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediFlow Portal</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/theme.css" />
+    <style>
+        body {
+            background: var(--bg-deep);
+            color: var(--text-main);
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .portal-container {
+            text-align: center;
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px;
+        }
+        .logo-area {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 50px;
+            letter-spacing: -1px;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        .portal-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            overflow: hidden;
+        }
+        .portal-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+            transition: all 0.3s;
+        }
+        .portal-card:hover .card-icon {
+            transform: scale(1.1);
+            color: white;
+            text-shadow: 0 0 20px var(--primary);
+        }
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        .bg-glow {
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, var(--primary) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .portal-card:hover .bg-glow {
+            opacity: 0.1;
+        }
+        .content-layer {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portal-container">
+        
+        <div class="logo-area">
+            <i class="fa-solid fa-heart-pulse"></i> MediFlow OS
+        </div>
+        
+        <div class="card-grid">
+            <!-- RECEPTION -->
+            <a href="/Account/PortalLogin?returnUrl=/Reception" class="portal-card">
+                <div class="bg-glow" style="background: radial-gradient(circle at center, #3b82f6 0%, transparent 60%);"></div>
+                <div class="content-layer">
+                    <div class="card-icon" style="color:#60a5fa;"><i class="fa-solid fa-bell-concierge"></i></div>
+                    <div class="card-title">Reception Desk</div>
+                    <div class="card-desc">Patient Registration, Identification & Queue Management</div>
+                </div>
+            </a>
+
+            <!-- DOCTOR -->
+            <a href="/Account/PortalLogin?returnUrl=/Doctor" class="portal-card">
+                 <div class="bg-glow" style="background: radial-gradient(circle at center, #10b981 0%, transparent 60%);"></div>
+                <div class="content-layer">
+                    <div class="card-icon" style="color:#34d399;"><i class="fa-solid fa-user-doctor"></i></div>
+                    <div class="card-title">Doctor's Console</div>
+                    <div class="card-desc">Triage, Diagnosis & Admission Requests</div>
+                </div>
+            </a>
+
+            <!-- ADMIN -->
+            <a href="/Account/PortalLogin?returnUrl=/Home" class="portal-card">
+                 <div class="bg-glow" style="background: radial-gradient(circle at center, #8b5cf6 0%, transparent 60%);"></div>
+                <div class="content-layer">
+                    <div class="card-icon" style="color:#a78bfa;"><i class="fa-solid fa-chart-pie"></i></div>
+                    <div class="card-title">Bed Command Center</div>
+                    <div class="card-desc">Bed Allocation, Real-time Analytics & Operations</div>
+                </div>
+            </a>
+        </div>
+
+        <div style="margin-top: 50px; font-size: 0.8rem; color: var(--text-muted);">
+            &copy; 2026 MediFlow Hospital Systems. Authorized Personnel Only.
+        </div>
+    </div>
+
+</body>
+</html>

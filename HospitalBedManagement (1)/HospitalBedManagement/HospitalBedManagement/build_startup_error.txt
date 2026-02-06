@@ -1,0 +1,17 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Controllers\HomeController.cs(53,67): warning CS8625: Cannot convert null literal to non-nullable reference type. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Views\Shared\_Layout.cshtml(435,10): error CS0103: The name 'keyframes' does not exist in the current context [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Views\Shared\_Layout.cshtml(442,10): error CS0103: The name 'keyframes' does not exist in the current context [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+
+Build FAILED.
+
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Controllers\HomeController.cs(53,67): warning CS8625: Cannot convert null literal to non-nullable reference type. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Views\Shared\_Layout.cshtml(435,10): error CS0103: The name 'keyframes' does not exist in the current context [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Views\Shared\_Layout.cshtml(442,10): error CS0103: The name 'keyframes' does not exist in the current context [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+    1 Warning(s)
+    2 Error(s)
+
+Time Elapsed 00:00:04.82
+
+Workload updates are available. Run `dotnet workload list` for more information.

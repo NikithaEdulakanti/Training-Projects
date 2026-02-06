@@ -1,0 +1,130 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Edulakanti Nikitha Projects\\ResultService\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9EA0CA2E-5C08-4156-AA83-7B6A768A4AA2}|ResultService\\ResultService.csproj|c:\\edulakanti nikitha projects\\resultservice\\resultservice\\controllers\\labresultscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EA0CA2E-5C08-4156-AA83-7B6A768A4AA2}|ResultService\\ResultService.csproj|solutionrelative:resultservice\\controllers\\labresultscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EA0CA2E-5C08-4156-AA83-7B6A768A4AA2}|ResultService\\ResultService.csproj|c:\\edulakanti nikitha projects\\resultservice\\resultservice\\resultservice.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{9EA0CA2E-5C08-4156-AA83-7B6A768A4AA2}|ResultService\\ResultService.csproj|solutionrelative:resultservice\\resultservice.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EA0CA2E-5C08-4156-AA83-7B6A768A4AA2}|ResultService\\ResultService.csproj|c:\\edulakanti nikitha projects\\resultservice\\resultservice\\data\\hcadbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EA0CA2E-5C08-4156-AA83-7B6A768A4AA2}|ResultService\\ResultService.csproj|solutionrelative:resultservice\\data\\hcadbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EA0CA2E-5C08-4156-AA83-7B6A768A4AA2}|ResultService\\ResultService.csproj|c:\\edulakanti nikitha projects\\resultservice\\resultservice\\models\\notificationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EA0CA2E-5C08-4156-AA83-7B6A768A4AA2}|ResultService\\ResultService.csproj|solutionrelative:resultservice\\models\\notificationdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EA0CA2E-5C08-4156-AA83-7B6A768A4AA2}|ResultService\\ResultService.csproj|c:\\edulakanti nikitha projects\\resultservice\\resultservice\\models\\labresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EA0CA2E-5C08-4156-AA83-7B6A768A4AA2}|ResultService\\ResultService.csproj|solutionrelative:resultservice\\models\\labresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9EA0CA2E-5C08-4156-AA83-7B6A768A4AA2}|ResultService\\ResultService.csproj|c:\\edulakanti nikitha projects\\resultservice\\resultservice\\models\\patient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9EA0CA2E-5C08-4156-AA83-7B6A768A4AA2}|ResultService\\ResultService.csproj|solutionrelative:resultservice\\models\\patient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "LabResultsController.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\ResultService\\ResultService\\Controllers\\LabResultsController.cs",
+              "RelativeDocumentMoniker": "ResultService\\Controllers\\LabResultsController.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\ResultService\\ResultService\\Controllers\\LabResultsController.cs",
+              "RelativeToolTip": "ResultService\\Controllers\\LabResultsController.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAwwK8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-14T06:41:00.357Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ResultService",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\ResultService\\ResultService\\ResultService.csproj",
+              "RelativeDocumentMoniker": "ResultService\\ResultService.csproj",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\ResultService\\ResultService\\ResultService.csproj",
+              "RelativeToolTip": "ResultService\\ResultService.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-01-14T06:40:13.725Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "HcaDbContext.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\ResultService\\ResultService\\Data\\HcaDbContext.cs",
+              "RelativeDocumentMoniker": "ResultService\\Data\\HcaDbContext.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\ResultService\\ResultService\\Data\\HcaDbContext.cs",
+              "RelativeToolTip": "ResultService\\Data\\HcaDbContext.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-14T06:39:08.471Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "NotificationDto.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\ResultService\\ResultService\\Models\\NotificationDto.cs",
+              "RelativeDocumentMoniker": "ResultService\\Models\\NotificationDto.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\ResultService\\ResultService\\Models\\NotificationDto.cs",
+              "RelativeToolTip": "ResultService\\Models\\NotificationDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-14T06:35:34.654Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "LabResult.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\ResultService\\ResultService\\Models\\LabResult.cs",
+              "RelativeDocumentMoniker": "ResultService\\Models\\LabResult.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\ResultService\\ResultService\\Models\\LabResult.cs",
+              "RelativeToolTip": "ResultService\\Models\\LabResult.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-14T06:34:42.444Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Patient.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\ResultService\\ResultService\\Models\\Patient.cs",
+              "RelativeDocumentMoniker": "ResultService\\Models\\Patient.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\ResultService\\ResultService\\Models\\Patient.cs",
+              "RelativeToolTip": "ResultService\\Models\\Patient.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-14T06:33:53.049Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

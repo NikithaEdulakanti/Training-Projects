@@ -1,0 +1,38 @@
+﻿@page
+@model AppointmentsModel
+
+@{
+    ViewData["Title"] = "Appointments";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h3 class="mb-0">Doctor Dashboard</h3>
+                    <small>Manage patient appointments</small>
+                </div>
+                <div class="card-body p-5">
+                    <h5 class="text-muted mb-4">Today's Schedule</h5>
+                    <div class="list-group">
+                        <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">John Doe - Annual Checkup</h6>
+                                <small class="text-muted">10:00 AM – Room 101</small>
+                            </div>
+                            <span class="badge bg-success rounded-pill">Confirmed</span>
+                        </div>
+                        <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">Sarah Smith - Follow-up</h6>
+                                <small class="text-muted">11:30 AM – Room 102</small>
+                            </div>
+                            <span class="badge bg-warning rounded-pill">Pending Lab Results</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

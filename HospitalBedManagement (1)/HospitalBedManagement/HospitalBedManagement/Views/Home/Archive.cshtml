@@ -1,0 +1,65 @@
+@using HospitalBedManagement.Models
+@model HospitalBedManagement.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Discharged Patients";
+}
+
+<section id="dischargedList" class="view-section active">
+    <div class="content-card glass-card">
+        <table class="simple-table">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Patient Name</th>
+                    <th>Allocated Unit</th>
+                    <th>Intake Date</th>
+                    <th>Release Date</th>
+                    <th>Duration</th>
+                    <th>Control</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{ int d = 1; }
+                @foreach (var adm in Model.DischargedAdmissions)
+                {
+                    <tr>
+                        <td>@d</td>
+                        <td><span style="font-weight:600;">@(adm.Patient?.Name ?? "Unknown")</span></td>
+                        <td><span style="background:var(--bg-deep); border:1px solid var(--border-glass); padding:4px 8px; border-radius:6px; font-weight:700;">@(adm.Bed?.BedNumber ?? "N/A")</span></td>
+                        <td>@adm.AdmissionDate.ToShortDateString()</td>
+                        <td>@(adm.ActualDischargeDate?.ToShortDateString() ?? "-")</td>
+                        <td>
+                            @if(adm.ActualDischargeDate.HasValue)
+                            {
+                                <span style="color:var(--text-muted); font-weight:600;">@((adm.ActualDischargeDate.Value.Date - adm.AdmissionDate.Date).Days) Days</span>
+                            }
+                            else
+                            {
+                                <span>-</span>
+                            }
+                        </td>
+                         <td>
+                            <button class="btn-primary btn-sml" 
+                                    style="background:var(--accent-2); border:1px solid var(--accent-2); color:white;"
+                                    onclick="location.href='/PatientHistory/@(adm.Patient?.Id ?? 0)'">
+                                <i class="fa-solid fa-clock-rotate-left"></i> History
+                            </button>
+                            <button class="btn-primary btn-sml"
+                                    style="background:var(--primary);border:1px solid var(--border-active);"
+                                    onclick="window.open('/Admissions/DischargeSummary/@(adm.Id)', '_blank')">
+                                <i class="fa-solid fa-file-prescription"></i> Summary
+                            </button>
+                        </td>
+                    </tr>
+                    d++;
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+@section Scripts {
+    <script>
+        window.allBeds = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Beds, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+        window.allAdmissions = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.DischargedAdmissions, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+    </script>
+}

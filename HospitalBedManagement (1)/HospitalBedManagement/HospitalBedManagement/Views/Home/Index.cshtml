@@ -1,0 +1,211 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Hospital Overview";
+}
+
+<div class="launch-content">
+    
+
+
+    <!-- STATS GRID -->
+    <div class="action-grid">
+        <!-- CARD 1: TOTAL BEDS -->
+        <a asp-controller="Home" asp-action="LiveBeds" class="action-card">
+            <div class="stats-label">Total Capacity</div>
+            <div class="stats-value">@Model.Beds.Count</div>
+            <div class="stats-desc"><i class="fa-solid fa-bed-pulse" style="color:var(--primary);"></i> Operational beds</div>
+        </a>
+
+        <!-- CARD 2: AVAILABLE -->
+        <a asp-controller="Home" asp-action="LiveBeds" asp-route-status="Available" class="action-card">
+            <div class="stats-label">Available</div>
+            <div class="stats-value" style="background: linear-gradient(135deg, var(--accent-success), #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                @Model.Beds.Count(b => b.Status == HospitalBedManagement.Models.BedStatus.Available)
+            </div>
+            <div class="stats-desc"><i class="fa-solid fa-check-circle" style="color:var(--accent-success);"></i> Ready for admission</div>
+        </a>
+
+        <!-- CARD 3: UNAVAILABLE -->
+        <a asp-controller="Home" asp-action="LiveBeds" asp-route-status="Service" class="action-card">
+            <div class="stats-label">Unavailable</div>
+            <div class="stats-value" style="background: linear-gradient(135deg, var(--accent-3), #fbbf24); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                @Model.Beds.Count(b => b.Status == HospitalBedManagement.Models.BedStatus.Cleaning || b.Status == HospitalBedManagement.Models.BedStatus.Maintenance)
+            </div>
+            <div class="stats-desc"><i class="fa-solid fa-broom" style="color:var(--accent-3);"></i> Cleaning / Maint.</div>
+        </a>
+
+        <!-- CARD 4: ADMISSIONS -->
+        <a asp-controller="Home" asp-action="Patients" class="action-card">
+            <div class="stats-label">Admitted</div>
+            <div class="stats-value" style="background: linear-gradient(135deg, var(--primary), #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                @Model.ActiveAdmissions.Count
+            </div>
+            <div class="stats-desc"><i class="fa-solid fa-user-injured" style="color:var(--primary);"></i> In care</div>
+        </a>
+        
+         <!-- CARD 5: WAITLIST -->
+        <a asp-controller="Home" asp-action="Waitlist" class="action-card">
+            <div class="stats-label">Waiting List</div>
+            <div class="stats-value" style="background: linear-gradient(135deg, var(--accent-1), #fb7185); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                @Model.WaitingList.Count
+            </div>
+            <div class="stats-desc"><i class="fa-solid fa-clock" style="color:var(--accent-1);"></i> Pending allocation</div>
+        </a>
+    </div>
+
+    <!-- ANALYTICS SECTION -->
+    <div style="margin-top: 50px;">
+        <h2 style="font-family:var(--font-heading); font-size:1.4rem; margin-bottom:25px; color:var(--text-main); text-shadow: 1px 1px 2px rgba(255,255,255,0.5);">Clinical Analytics</h2>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap:30px;">
+            <!-- Chart 1: Bed Status -->
+            <div class="glass-card">
+                <h3 style="font-size:0.9rem; color:var(--text-muted); margin-bottom:20px; text-transform:uppercase; font-weight:700; letter-spacing:1px;">Resource Utilization</h3>
+                <div style="height:280px; position:relative;">
+                    <canvas id="bedStatusChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 2: Patient Flow -->
+            <div class="glass-card">
+                <h3 style="font-size:0.9rem; color:var(--text-muted); margin-bottom:20px; text-transform:uppercase; font-weight:700; letter-spacing:1px;">Patient Flow</h3>
+                <div style="height:280px; position:relative;">
+                    <canvas id="patientFlowChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Use consistent serialization to match app.js expectation (camelCase)
+        window.allBeds = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Beds, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+        window.allAdmissions = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ActiveAdmissions, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+        window.waitingList = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.WaitingList, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initDashboardCharts();
+        });
+
+        let bedChart = null;
+        let flowChart = null;
+
+        function initDashboardCharts() {
+            // Theme Colors
+            const isDark = document.body.classList.contains('dark-mode');
+            const textColor = getComputedStyle(document.body).getPropertyValue('--text-muted').trim();
+            const gridColor = isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)';
+            const fontFamily = "'Outfit', sans-serif";
+
+            Chart.defaults.color = textColor;
+            Chart.defaults.borderColor = gridColor;
+            Chart.defaults.font.family = fontFamily;
+
+            // --- BED STATUS CHART (Doughnut) ---
+            const ctxBed = document.getElementById('bedStatusChart')?.getContext('2d');
+            if (ctxBed) {
+                const avail = allBeds.filter(b => b.status === 0).length;
+                const occ = allBeds.filter(b => b.status === 1).length;
+                const clean = allBeds.filter(b => b.status === 2).length;
+                const maint = allBeds.filter(b => b.status === 3).length;
+
+                bedChart = new Chart(ctxBed, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Available', 'Occupied', 'Cleaning', 'Maintenance'],
+                        datasets: [{
+                            data: [avail, occ, clean, maint],
+                            backgroundColor: [
+                                '#10b981', // Emerald
+                                '#f43f5e', // Rose
+                                '#f59e0b', // Amber
+                                '#64748b'  // Slate
+                            ],
+                            borderWidth: 0,
+                            hoverOffset: 8,
+                            borderRadius: 5
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'right', labels: { usePointStyle: true, padding: 25, font: { size: 13, family: fontFamily } } }
+                        },
+                        cutout: '70%',
+                        layout: { padding: 10 }
+                    }
+                });
+            }
+
+            // --- PATIENT FLOW CHART (Bar) ---
+            const ctxFlow = document.getElementById('patientFlowChart')?.getContext('2d');
+            if (ctxFlow) {
+                const admitted = allAdmissions.filter(a => !a.isDischarged).length;
+                const waiting = waitingList.length;
+                const capacity = allBeds.length;
+
+                // Create gradients
+                const gradientPrimary = ctxFlow.createLinearGradient(0, 0, 0, 400);
+                gradientPrimary.addColorStop(0, '#4f46e5');
+                gradientPrimary.addColorStop(1, '#818cf8');
+                
+                const gradientAccent = ctxFlow.createLinearGradient(0, 0, 0, 400);
+                gradientAccent.addColorStop(0, '#f59e0b');
+                gradientAccent.addColorStop(1, '#fbbf24');
+
+                flowChart = new Chart(ctxFlow, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Admitted', 'Waiting', 'Capacity'],
+                        datasets: [{
+                            label: 'Count',
+                            data: [admitted, waiting, capacity],
+                            backgroundColor: [
+                                gradientPrimary,
+                                gradientAccent,
+                                '#94a3b8'  // Slate
+                            ],
+                            borderRadius: 8,
+                            barThickness: 50,
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { beginAtZero: true, grid: { borderDash: [2, 4] } },
+                            x: { grid: { display: false } }
+                        }
+                    }
+                });
+            }
+        }
+
+        // --- UPDATE FUNCTION EXPORTED FOR APP.JS ---
+        window.updateCharts = function() {
+            if (!bedChart || !flowChart) return;
+
+            // Recalc Bed Data
+            const avail = allBeds.filter(b => b.status === 0 || b.Status === 0).length;
+            const occ = allBeds.filter(b => b.status === 1 || b.Status === 1).length;
+            const clean = allBeds.filter(b => b.status === 2 || b.Status === 2).length;
+            const maint = allBeds.filter(b => b.status === 3 || b.Status === 3).length;
+
+            bedChart.data.datasets[0].data = [avail, occ, clean, maint];
+            bedChart.update();
+
+            // Recalc Flow Data
+            const admitted = allAdmissions.filter(a => !a.isDischarged).length;
+            const waiting = window.waitingList ? window.waitingList.length : 0;
+            const capacity = allBeds.length;
+
+            flowChart.data.datasets[0].data = [admitted, waiting, capacity];
+            flowChart.update();
+        };
+    </script>
+}

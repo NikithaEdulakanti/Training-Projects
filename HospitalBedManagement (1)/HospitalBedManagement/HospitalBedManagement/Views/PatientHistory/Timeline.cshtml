@@ -1,0 +1,98 @@
+@model List<HospitalBedManagement.Models.PatientLog>
+
+@{
+    ViewData["Title"] = "Patient Timeline";
+}
+
+<div class="launch-content">
+    <div class="page-header-simple">
+        <h1><i class="fa-solid fa-timeline"></i> Patient Journey</h1>
+        <p>Comprehensive history of events for <strong>@ViewBag.PatientName</strong></p>
+    </div>
+
+    <!-- Patient Header Card -->
+    <div class="glass-card" style="margin-bottom:30px; display:flex; gap:30px; align-items:center;">
+        <div class="patient-avatar" style="width:60px; height:60px; background:var(--primary); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-size:1.5rem;">
+            <i class="fa-solid fa-user"></i>
+        </div>
+        <div>
+            <h2 style="margin:0; color:var(--text-main);">@ViewBag.PatientName</h2>
+            <div style="color:var(--text-muted); font-size:0.9rem; margin-top:5px;">
+                <span style="margin-right:15px;"><i class="fa-solid fa-venus-mars"></i> @ViewBag.PatientGender, @ViewBag.PatientAge y/o</span>
+                <span><i class="fa-solid fa-file-medical"></i> @ViewBag.MedicalCondition</span>
+            </div>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="empty-state">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <h3>No History Found</h3>
+            <p>No events have been logged for this patient yet.</p>
+        </div>
+    }
+    else
+    {
+        <div class="timeline-container">
+            @foreach (var log in Model)
+            {
+                var icon = "fa-circle";
+                var color = "var(--text-muted)";
+                
+                if (log.Event.Contains("Admitted")) { icon = "fa-hospital-user"; color = "var(--primary)"; }
+                else if (log.Event.Contains("Discharged")) { icon = "fa-person-walking-arrow-right"; color = "var(--accent-success)"; }
+                else if (log.Event.Contains("Transfer")) { icon = "fa-bed"; color = "var(--accent-2)"; }
+                else if (log.Event.Contains("Critical")) { icon = "fa-heart-pulse"; color = "var(--accent-1)"; }
+
+                <div class="timeline-item">
+                    <div class="timeline-marker" style="background:@color;"><i class="fa-solid @icon"></i></div>
+                    <div class="timeline-content glass-card">
+                        <div class="timeline-date">@log.Timestamp.ToLocalTime().ToString("MMM dd, yyyy - hh:mm tt")</div>
+                        <h4 style="color:@color; margin:5px 0;">@log.Event</h4>
+                        <p style="color:var(--text-main); line-height:1.4;">@log.Details</p>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    .timeline-container {
+        position: relative;
+        padding-left: 30px;
+        border-left: 2px solid rgba(255,255,255,0.1);
+        margin-left: 20px;
+    }
+
+    .timeline-item {
+        position: relative;
+        margin-bottom: 30px;
+    }
+
+    .timeline-marker {
+        position: absolute;
+        left: -41px;
+        top: 0;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 0.7rem;
+        box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+
+    .timeline-content {
+        padding: 15px;
+    }
+
+    .timeline-date {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        font-family: monospace;
+    }
+</style>

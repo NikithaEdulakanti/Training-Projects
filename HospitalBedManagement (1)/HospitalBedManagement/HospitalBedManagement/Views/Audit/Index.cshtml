@@ -1,0 +1,59 @@
+@model IEnumerable<HospitalBedManagement.Models.AuditLog>
+
+@{
+    ViewData["Title"] = "Audit Logs";
+}
+
+<div class="launch-content">
+    <div class="glass-container">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+             <h2 style="color:var(--text-main); font-family:var(--font-heading);">
+                <i class="fa-solid fa-shield-halved" style="color:var(--accent-2);"></i> Audit Logs
+            </h2>
+            <span class="badge" style="background:var(--bg-base); padding:5px 10px;">Last 100 Events</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table" style="color:var(--text-main); border-collapse: separate; border-spacing: 0 5px;">
+                <thead style="background:rgba(255,255,255,0.05);">
+                    <tr>
+                        <th style="border:none;">Time (UTC)</th>
+                        <th style="border:none;">User</th>
+                        <th style="border:none;">Action</th>
+                        <th style="border:none;">Details</th>
+                        <th style="border:none;">Entity</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var badgeColor = "var(--text-muted)";
+                        if (item.Action.Contains("ADMIT")) badgeColor = "var(--accent-success)";
+                        else if (item.Action.Contains("DISCHARGE")) badgeColor = "var(--accent-1)";
+                        else if (item.Action.Contains("MAINTENANCE")) badgeColor = "var(--accent-3)";
+                        else if (item.Action.Contains("CRITICAL")) badgeColor = "#ef4444";
+
+                        <tr style="background:rgba(255,255,255,0.02);">
+                            <td style="border:none;">@item.Timestamp.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                            <td style="border:none;">
+                                <i class="fa-solid fa-user-tie" style="margin-right:5px; opacity:0.7;"></i> @item.PerformedBy
+                            </td>
+                            <td style="border:none;">
+                                <span style="color:@badgeColor; font-weight:bold;">@item.Action</span>
+                            </td>
+                            <td style="border:none;">@item.Details</td>
+                            <td style="border:none;">
+                                @if(!string.IsNullOrEmpty(item.EntityType))
+                                {
+                                    <span style="font-size:0.8rem; background:rgba(255,255,255,0.1); padding:2px 8px; border-radius:4px;">
+                                        @item.EntityType #@item.EntityId
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

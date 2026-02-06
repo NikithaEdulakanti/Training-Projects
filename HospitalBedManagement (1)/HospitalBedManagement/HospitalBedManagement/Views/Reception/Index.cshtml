@@ -1,0 +1,71 @@
+@model IEnumerable<HospitalBedManagement.Models.Patient>
+@{
+    ViewData["Title"] = "Reception Dashboard";
+}
+
+<div class="launch-content">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;">
+        <div>
+             <h1 style="font-family:'Outfit'; margin-bottom:5px;">Reception Desk</h1>
+             <p style="color:var(--text-muted);">Patients Registered • Pending Doctor Review</p>
+        </div>
+        
+        <a asp-action="Register" class="btn-primary" style="text-decoration:none; background:var(--bg-deep); border:1px solid var(--primary);">
+            <i class="fa-solid fa-user-plus"></i> New Registration
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success glass-card" style="border-left:5px solid var(--accent-success); margin-bottom:20px; padding:15px;">
+            <i class="fa-solid fa-check-circle"></i> @TempData["Success"]
+        </div>
+    }
+
+    <div class="glass-card">
+        <table class="table-hover" style="width:100%; border-collapse:collapse;">
+            <thead>
+                <tr style="border-bottom:2px solid rgba(0,0,0,0.05); text-align:left;">
+                    <th style="padding:15px;">Official ID</th>
+                    <th style="padding:15px;">Patient Name</th>
+                    <th style="padding:15px;">Age/Gender</th>
+                    <th style="padding:15px;">Guardian</th>
+                    <th style="padding:15px;">Status</th>
+                    <th style="padding:15px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="6" style="padding:40px; text-align:center; color:var(--text-muted);">
+                            <i class="fa-solid fa-clipboard-list" style="font-size:2rem; margin-bottom:10px; opacity:0.5;"></i><br/>
+                            No pending registrations.
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr style="border-bottom:1px solid rgba(0,0,0,0.05);">
+                            <td style="padding:15px;"><code style="background:var(--bg-deep); padding:2px 6px; border-radius:4px;">@item.OfficialId</code></td>
+                            <td style="padding:15px;">
+                                <div style="font-weight:600;">@item.FirstName @item.LastName</div>
+                                <div style="font-size:0.8rem; color:var(--text-muted);">@item.Phone</div>
+                            </td>
+                            <td style="padding:15px;">@item.Age / @item.Gender</td>
+                            <td style="padding:15px;">@item.GuardianName</td>
+                            <td style="padding:15px;">
+                                <span class="badge" style="background:var(--primary-light); color:var(--primary-dark);">@item.Status</span>
+                            </td>
+                            <td style="padding:15px;">
+                                <span style="font-size:0.85rem; color:var(--text-muted);">Waiting for Doctor...</span>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

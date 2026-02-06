@@ -1,0 +1,38 @@
+﻿@page
+@model LabOrdersModel
+
+@{
+    ViewData["Title"] = "Lab Orders";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-success text-white text-center py-4">
+                    <h3 class="mb-0">Lab Technician Dashboard</h3>
+                    <small>Process pending lab orders</small>
+                </div>
+                <div class="card-body p-5">
+                    <h5 class="text-muted mb-4">Pending Orders</h5>
+                    <div class="list-group">
+                        <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">Blood Panel - John Doe</h6>
+                                <small class="text-muted">Collected: Today 09:15</small>
+                            </div>
+                            <span class="badge bg-info rounded-pill">In Progress</span>
+                        </div>
+                        <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="mb-1">Urine Culture - Emma Wilson</h6>
+                                <small class="text-muted">Collected: Today 10:45</small>
+                            </div>
+                            <span class="badge bg-secondary rounded-pill">Awaiting Sample</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

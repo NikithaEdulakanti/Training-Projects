@@ -1,0 +1,310 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<!-- Chart.js for Analytics -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    /* Dashboard Specific Layout for One Frame */
+    .dashboard-container {
+        display: grid;
+        grid-template-rows: auto auto minmax(0, 1fr);
+        gap: 8px; /* Further reduced gap */
+        height: calc(100vh - 85px); /* Maximized height */
+        overflow: hidden; 
+        padding-bottom: 5px;
+    }
+
+    /* Top Cards Row */
+    .stats-row {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px; /* Further reduced gap */
+    }
+
+    .stat-card {
+        padding: 10px 12px; /* Compact padding */
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 70px; /* Minimized height */
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+    }
+    
+    .stat-title {
+        color: var(--text-dim);
+        font-size: 0.65rem; /* Tiny font */
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0;
+    }
+    
+    .stat-value {
+        font-size: 1.5rem; /* Compact value */
+        font-weight: 700;
+        font-family: 'Outfit', sans-serif;
+        line-height: 1;
+        margin: 2px 0;
+    }
+
+    .stat-desc {
+        font-size: 0.65rem;
+        color: var(--text-muted);
+        margin-top: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Quick Access Row */
+    .quick-access-section {
+        margin-top: 0;
+    }
+    
+    .section-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+        color: var(--text-main);
+        margin-left: 2px;
+    }
+
+    .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+
+    .qa-card {
+        padding: 6px;
+        display: flex;
+        flex-direction: row; /* Horizontal layout for compactness */
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-decoration: none;
+        transition: background 0.2s;
+        height: 45px; /* Extremely compact */
+        border: 1px solid var(--border-glass);
+    }
+    .qa-card:hover {
+        background: rgba(255,255,255,0.7);
+        border-color: var(--primary-bright);
+    }
+
+    .qa-icon {
+        font-size: 1.1rem;
+        margin-bottom: 0;
+    }
+    .qa-label {
+        font-weight: 600;
+        color: var(--text-main);
+        font-size: 0.8rem;
+    }
+
+    /* Analytics Row */
+    .analytics-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        min-height: 0;
+        padding-top: 5px;
+    }
+
+    .chart-card {
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        height: 100%;
+    }
+    
+    .chart-container {
+        flex: 1;
+        position: relative;
+        min-height: 0;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Colors */
+    .color-purple { color: #8B5CF6; }
+    .color-green { color: #10B981; }
+    .color-orange { color: #F59E0B; }
+    .color-blue { color: #3B82F6; }
+    .color-gray { color: #6B7280; }
+
+</style>
+
+<div class="dashboard-container">
+    
+    <!-- Top Row: 5 Stats Cards -->
+    <div class="stats-row">
+        <!-- Total Beds -->
+        <div class="glass-card stat-card">
+            <div class="stat-title">Total Beds</div>
+            <div class="stat-value color-blue">@Model.Beds.Count</div>
+            <div class="stat-desc">Operational capacity</div>
+        </div>
+
+        <!-- Available Beds -->
+        <div class="glass-card stat-card">
+            @{
+                var available = Model.Beds.Count(b => b.Status == BedStatus.Available);
+            }
+            <div class="stat-title">Available Beds</div>
+            <div class="stat-value color-green">@available</div>
+            <div class="stat-desc">Ready for occupancy</div>
+        </div>
+
+        <!-- Cleaning / Maint -->
+        <div class="glass-card stat-card">
+             @{
+                var maintenance = Model.Beds.Count(b => b.Status == BedStatus.Cleaning || b.Status == BedStatus.Maintenance);
+            }
+            <div class="stat-title">Cleaning / Maint.</div>
+            <div class="stat-value color-orange">@maintenance</div>
+            <div class="stat-desc">Unavailable for admission</div>
+        </div>
+
+        <!-- Admitted Patients -->
+        <div class="glass-card stat-card">
+            <div class="stat-title">Admitted Patients</div>
+            <div class="stat-value color-purple">@Model.ActiveAdmissions.Count</div>
+            <div class="stat-desc">Currently in beds</div>
+        </div>
+
+        <!-- Waiting List -->
+        <div class="glass-card stat-card">
+            <div class="stat-title">Waiting List</div>
+            <div class="stat-value color-orange">@Model.WaitingList.Count</div>
+            <div class="stat-desc">Awaiting allocation</div>
+        </div>
+    </div>
+
+    <!-- Middle Row: Quick Access -->
+    <div class="quick-access-section">
+        <h3 class="section-title">Quick Access</h3>
+        <div class="quick-actions">
+            <a asp-controller="Home" asp-action="Registration" class="glass-card qa-card">
+                <span class="qa-icon">➕</span>
+                <span class="qa-label">Admission</span>
+            </a>
+            <a asp-controller="Home" asp-action="LiveBeds" class="glass-card qa-card">
+                <span class="qa-icon">🛏️</span>
+                <span class="qa-label">Live Beds</span>
+            </a>
+            <a asp-controller="Home" asp-action="Patients" class="glass-card qa-card">
+                <span class="qa-icon">👥</span>
+                <span class="qa-label">Patient List</span>
+            </a>
+            <a asp-controller="Home" asp-action="Archive" class="glass-card qa-card">
+                <span class="qa-icon">📜</span>
+                <span class="qa-label">Discharged Patients</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Bottom Row: Analytics -->
+    <div class="analytics-row">
+        <!-- Bed Utilization -->
+        <div class="glass-card chart-card">
+            <h3 class="stat-title" style="margin-bottom: 15px;">Bed Utilization</h3>
+            <div class="chart-container">
+                <canvas id="bedUtilizationChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Patient Overview -->
+        <div class="glass-card chart-card">
+            <h3 class="stat-title" style="margin-bottom: 15px;">Patient Overview</h3>
+            <div class="chart-container">
+                <canvas id="patientOverviewChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Data for Charts
+        const totalBeds = @Model.Beds.Count;
+        const availableBeds = @available;
+        const occupiedBeds = @Model.ActiveAdmissions.Count; // Approximate occupied (some might be cleaning technically if just discharged)
+        const cleaningBeds = @Model.Beds.Count(b => b.Status == BedStatus.Cleaning);
+        const maintBeds = @Model.Beds.Count(b => b.Status == BedStatus.Maintenance);
+        
+        const waitingListCount = @Model.WaitingList.Count;
+
+        // Bed Utilization Chart (Donut)
+        const ctxUtil = document.getElementById('bedUtilizationChart').getContext('2d');
+        new Chart(ctxUtil, {
+            type: 'doughnut',
+            data: {
+                labels: ['Available', 'Occupied', 'Cleaning', 'Maintenance'],
+                datasets: [{
+                    data: [availableBeds, occupiedBeds, cleaningBeds, maintBeds],
+                    backgroundColor: ['#10B981', '#EF4444', '#F59E0B', '#6B7280'],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { usePointStyle: true, font: { family: 'Inter', size: 12 } }
+                    }
+                },
+                cutout: '65%'
+            }
+        });
+
+        // Patient Overview Chart (Bar)
+        const ctxOverview = document.getElementById('patientOverviewChart').getContext('2d');
+        new Chart(ctxOverview, {
+            type: 'bar',
+            data: {
+                labels: ['Admitted Patients', 'Waiting List', 'Total Capacity'],
+                datasets: [{
+                    label: 'Count',
+                    data: [occupiedBeds, waitingListCount, totalBeds],
+                    backgroundColor: ['#6366f1', '#f59e0b', '#94a3b8'],
+                    borderRadius: 6,
+                    barThickness: 40
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(0,0,0,0.05)' }
+                    },
+                    x: {
+                        grid: { display: false }
+                    }
+                }
+            }
+        });
+
+        // Global Data Bridge (Keep for existing functionality just in case)
+        window.allBeds = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Beds, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+        window.allAdmissions = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ActiveAdmissions, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+    </script>
+}

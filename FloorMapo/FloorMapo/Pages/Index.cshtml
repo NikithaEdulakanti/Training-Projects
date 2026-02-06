@@ -1,0 +1,50 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Navigation - 20th Floor";
+}
+
+<div id="app-container">
+    <!-- Google Style Search/Location Bar -->
+    <div class="search-bar">
+        <svg focusable="false" viewBox="0 0 24 24" height="20" width="20" style="fill: var(--google-text-dim);"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path></svg>
+        <span>Search floor map...</span>
+    </div>
+
+    <!-- Map Container -->
+    <div id="map"></div>
+
+    <!-- Navigation Info Card (Bottom Sheet) -->
+    <div class="nav-card">
+        <div class="nav-header">
+            <div>
+                <div class="nav-title" id="nav-instruction">Head North-West</div>
+                <div class="nav-details" id="nav-destination">to Emergency Exit B</div>
+            </div>
+            <div style="background: var(--google-blue-dark); padding: 12px; border-radius: 50%;">
+                <svg viewBox="0 0 24 24" height="24" width="24" fill="white"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"></path></svg>
+            </div>
+        </div>
+        
+        <div class="nav-stats">
+            <div class="stat-box">
+                <div class="stat-value" id="stat-eta">4 min</div>
+                <div class="stat-label">ETA</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="stat-dist">180 m</div>
+                <div class="stat-label">DISTANCE</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" style="color: var(--google-green);">Live</div>
+                <div class="stat-label">STATUS</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="~/js/map.js"></script>
+}

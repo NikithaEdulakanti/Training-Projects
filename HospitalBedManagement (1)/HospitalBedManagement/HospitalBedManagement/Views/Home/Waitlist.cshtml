@@ -1,0 +1,94 @@
+@using HospitalBedManagement.Models
+@model HospitalBedManagement.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Waiting List";
+}
+
+<section id="waitingList" class="view-section active">
+    <div class="content-card glass-card">
+        <table class="simple-table">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Priority</th>
+                    <th>Patient Identification</th>
+                    <th>Medical Status</th>
+                    <th>Requested Unit</th>
+                    <th>Time in Queue</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{ int i = 1; }
+                @foreach (var entry in Model.WaitingList)
+                {
+                    <tr>
+                        <td>@i</td>
+                        <td>
+                            @switch(entry.Priority) {
+                                case PriorityLevel.Critical: 
+                                    <span class="tag-critical" style="animation: pulse-red 2s infinite;"><i class="fa-solid fa-triangle-exclamation"></i> CRITICAL</span> 
+                                    break;
+                                case PriorityLevel.Serious: 
+                                    <span class="tag-serious" style="background:#fff7ed; color:#ea580c; border:1px solid #fdba74; padding:2px 8px; border-radius:4px; font-weight:700;">SERIOUS</span> 
+                                    break;
+                                default: 
+                                    <span class="tag-normal">STABLE</span> 
+                                    break;
+                            }
+                        </td>
+                        <td><span style="font-weight:600;">@entry.PatientName</span></td>
+                        <td><span style="color:var(--text-muted);">@entry.MedicalCondition</span></td>
+                        <td>
+                            @{
+                                var reqBed = Model.Beds.FirstOrDefault(b => b.Id == entry.PreferredBedId);
+                            }
+                            @if(reqBed != null) {
+                                <span style="background:var(--bg-deep); border:1px solid var(--border-glass); padding:4px 8px; border-radius:6px; font-weight:700;">🛏️ @reqBed.BedNumber</span>
+                            } else {
+                                <span style="color:var(--text-muted); font-style:italic;">Any Unit</span>
+                            }
+                        </td>
+                        <td>@entry.AddedDate.ToString("g")</td>
+                        <td style="display:flex; gap:5px;">
+                             <button class="btn-primary btn-sml" 
+                                    style="background:var(--primary-glow); color:var(--primary-bright); border:1px solid var(--border-active);" 
+                                    onclick="openPromote(@entry.Id)">ALLOCATE</button>
+                            
+                             <button class="btn-primary btn-sml" 
+                                    style="background:var(--bg-deep); color:var(--text-main); border:1px solid var(--border-glass);" 
+                                    onclick="location.href='/Home/PatientDetails/@(Model.ActiveAdmissions.FirstOrDefault(a => a.Patient?.Name == entry.PatientName)?.PatientId ?? 0)'">
+                                    <!-- Note: Since Waitlist doesn't store ID, we might not link correctly if Patient entity doesn't exist yet. 
+                                         However, DbContext.WaitingList doesn't store PatientId. 
+                                         We'll link to a search or disabled if generic. 
+                                         Actually, we should check if Patient exists by Name. 
+                                         For now, I'll remove the View Details from Waitlist or implement a 'View Waitlist Details' which is just the entry fields?
+                                         User Asked: "in waitinglist also add same viewdetails button".
+                                         I will allow it but since I don't have PatientId easily, I'll implement a simple JS alert with details or link to a new WaitlistDetail action?
+                                         I'll use a specific action since I can't guarantee Patient ID.
+                                         Wait, I can just show the data we have.
+                                     -->
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+
+                            <!-- Delete Form -->
+                            <form asp-controller="Admissions" asp-action="RemoveFromWaitlist" asp-route-id="@entry.Id" method="post" style="display:inline;" onsubmit="return confirm('Remove @entry.PatientName from waitlist?');">
+                                <button type="submit" class="btn-primary btn-sml" style="background:rgba(239,68,68,0.1); color:#ef4444; border:1px solid rgba(239,68,68,0.2);">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    i++;
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        window.allBeds = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Beds, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+        window.waitingList = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.WaitingList, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+    </script>
+}

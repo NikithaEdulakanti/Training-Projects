@@ -1,0 +1,408 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediFlow - @ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/style.css">
+    <!-- FontAwesome 6 Pro/Free -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/6.0.1/signalr.min.js"></script>
+</head>
+<body>
+    <div class="hospital-app">
+        <!-- Sidebar -->
+        <!-- SIDEBAR -->
+        <aside class="hospital-sidebar">
+            @{
+                string currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "Home";
+                string portalName = "Bed Manager";
+                string portalIcon = "fa-hospital";
+                
+                if (currentController == "Reception") 
+                {
+                    portalName = "Reception Desk";
+                    portalIcon = "fa-bell-concierge";
+                }
+                else if (currentController == "Doctor") 
+                {
+                    portalName = "Doctor Portal";
+                    portalIcon = "fa-user-doctor";
+                }
+            }
+
+            <div class="sidebar-brand">
+                <div class="logo-box"><i class="fa-solid @portalIcon"></i></div>
+                <div class="brand-text">
+                    <h2>MediFlow</h2>
+                    <p>@portalName</p>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                
+                @if (currentController == "Reception")
+                {
+                    <!-- RECEPTION MENU -->
+                    <a asp-controller="Reception" asp-action="Index" class="nav-item active">
+                        <i class="fa-solid fa-clipboard-list"></i> <span>Dashboard</span>
+                    </a>
+                    <a asp-controller="Reception" asp-action="Register" class="nav-item">
+                        <i class="fa-solid fa-user-plus"></i> <span>New Registration</span>
+                    </a>
+                }
+                else if (currentController == "Doctor")
+                {
+                    <!-- DOCTOR MENU -->
+                     <a asp-controller="Doctor" asp-action="Index" class="nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")">
+                        <i class="fa-solid fa-stethoscope"></i> <span>My Patients</span>
+                    </a>
+                }
+                else
+                {
+                    <!-- BED MANAGER (ADMIN) MENU -->
+                    <a asp-controller="Home" asp-action="Index"
+                       class="nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a asp-controller="Home" asp-action="LiveBeds"
+                       class="nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "LiveBeds" ? "active" : "")">
+                        <i class="fa-solid fa-bed-pulse"></i>
+                        <span>Live Ward</span>
+                    </a>
+                    <a asp-controller="Housekeeping" asp-action="Index"
+                       class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Housekeeping" ? "active" : "")">
+                        <i class="fa-solid fa-broom"></i>
+                        <span>Cleaners</span>
+                    </a>
+                    <a asp-controller="Home" asp-action="Patients"
+                       class="nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Patients" ? "active" : "")">
+                        <i class="fa-solid fa-user-injured"></i>
+                        <span>Patient Index</span>
+                    </a>
+                    <a asp-controller="Home" asp-action="Registration"
+                       class="nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Registration" ? "active" : "")">
+                        <i class="fa-solid fa-file-medical"></i>
+                        <span>Admissions</span>
+                    </a>
+                    <a asp-controller="Home" asp-action="Waitlist"
+                       class="nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Waitlist" ? "active" : "")">
+                        <i class="fa-solid fa-clipboard-list"></i>
+                        <span>Waitlist</span>
+                    </a>
+                    <a asp-controller="Staff" asp-action="Index"
+                       class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Staff" ? "active" : "")">
+                        <i class="fa-solid fa-user-doctor"></i>
+                        <span>Staff</span>
+                    </a>
+                    @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                    {
+                        <a asp-controller="Audit" asp-action="Index"
+                           class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Audit" ? "active" : "")">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            <span>Audit Logs</span>
+                        </a>
+                    }
+                    <a asp-controller="Home" asp-action="FloorMap"
+                       class="nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "FloorMap" ? "active" : "")">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                        <span>Floor Map</span>
+                    </a>
+                    <a asp-controller="Reports" asp-action="Index"
+                       class="nav-item @(ViewContext.RouteData.Values["controller"]?.ToString() == "Reports" ? "active" : "")">
+                        <i class="fa-solid fa-chart-line"></i>
+                        <span>- Analytics -</span>
+                    </a>
+                    <a asp-controller="Home" asp-action="Archive"
+                       class="nav-item @(ViewContext.RouteData.Values["action"]?.ToString() == "Archive" ? "active" : "")">
+                        <i class="fa-solid fa-box-archive"></i>
+                        <span>Records</span>
+                    </a>
+                }
+            </nav>
+            
+            <div style="margin-top:auto; padding-top:20px;">
+                <a asp-controller="Portal" asp-action="Index" class="nav-item" style="color:var(--accent-2);">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    <span>Switch Portal</span>
+                </a>
+                 <form asp-controller="Account" asp-action="Logout" method="post">
+                    <button type="submit" class="btn-logout-3d" style="width:100%; justify-content:center;">
+                        <i class="fa-solid fa-power-off"></i> Secure Logout
+                    </button>
+                </form>
+                @if (currentController != "Reception" && currentController != "Doctor")
+                {
+                    <!-- TEST VOICE BUTTON -->
+                    <button onclick="testVoice()" style="margin-top:10px; width:100%; background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:0.8rem; display:flex; align-items:center; justify-content:center; gap:5px;">
+                        <i class="fa-solid fa-volume-high"></i> Test Voice
+                    </button>
+                }
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-workspace">
+            <header class="page-header">
+                <div class="header-left">
+                    <button class="menu-btn" onclick="toggleSidebar()" style="background:none; border:none; color:var(--text-main); font-size:1.2rem; cursor:pointer; margin-right:15px;">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h1>@ViewData["Title"]</h1>
+                </div>
+                <div class="header-right">
+                    <div id="digital-clock" style="font-family:'Outfit'; font-weight:700; color:var(--primary);">00:00:00</div>
+
+                    <div class="icon-btn-3d" onclick="toggleNotificationPanel()" style="position:relative;">
+                        <i class="fa-solid fa-bell"></i>
+                        <span id="notif-badge" class="notif-badge" style="display:none; position:absolute; top:0; right:0; background:var(--accent-1); color:white; font-size:10px; padding:2px 5px; border-radius:10px;">0</span>
+                    </div>
+            
+                    @if (currentController != "Reception" && currentController != "Doctor")
+                    {
+                        <button onclick="toggleCrisisMode()" id="crisisBtn" style="background:transparent; border:1px solid rgba(255,255,255,0.2); padding:5px 15px; border-radius:20px; color:white; font-size:0.8rem; cursor:pointer; margin-left:20px;">
+                            <i class="fa-solid fa-triangle-exclamation"></i> SURGE MODE
+                        </button>
+
+                        <!-- VOICE COMMAND TRIGGER -->
+                        <button onclick="startVoiceRecognition()" id="voiceBtn" class="icon-btn-3d" style="color:var(--primary); margin-left:10px;">
+                            <i class="fa-solid fa-microphone"></i>
+                        </button>
+                    }
+
+                    <!-- Theme Toggle (Separated) -->
+                    @if (currentController != "Reception" && currentController != "Doctor")
+                    {
+                        <div class="theme-toggle" style="cursor:pointer; margin-right: 15px; background:var(--bg-card); padding:8px 12px; border-radius:20px; box-shadow:var(--shadow-shallow);" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+                            <span id="theme-icon" style="font-size:1rem;"><i class="fa-solid fa-moon"></i></span>
+                        </div>
+                    }
+
+                    <div class="user-profile-pill" onclick="toggleProfileDropdown()" style="cursor:pointer; position:relative;">
+                        <div class="user-avatar" title="@User.Identity?.Name">
+                            @(User.Identity?.Name?.Substring(0, 1).ToUpper() ?? "U")
+                        </div>
+                        <span style="font-weight:600; font-size:0.9rem; margin-right:5px; color:var(--text-main);">
+                             @User.Identity?.Name
+                        </span>
+                        <i class="fa-solid fa-chevron-down" style="font-size:0.7rem; color:var(--text-muted); margin-left:5px;"></i>
+                        
+                        <!-- Simple Profile Dropdown -->
+                        <div id="profileDropdown" style="display:none; position:absolute; top:50px; right:0; width:150px; background:var(--bg-card); border-radius:10px; box-shadow:var(--shadow-float); z-index:1000; overflow:hidden;">
+                             <a asp-controller="Account" asp-action="Profile" style="display:block; padding:10px 15px; color:var(--text-main); text-decoration:none; font-size:0.9rem;">
+                                <i class="fa-solid fa-user-gear"></i> My Profile
+                             </a>
+                             <hr style="margin:0; border-color:rgba(0,0,0,0.05);"/>
+                             <div style="padding:10px 15px; font-size:0.8rem; color:var(--text-muted);">
+                                Role: @(User.IsInRole("Admin") ? "Administrator" : "Staff")
+                             </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Notification Panel -->
+                    <div id="notification-panel" class="notification-panel glass-card" style="display:none; position:absolute; right:30px; top:80px; width:340px; z-index:1000; background:var(--bg-card); box-shadow:var(--shadow-float);">
+                        <div class="notif-header" style="padding:15px; border-bottom:1px solid rgba(0,0,0,0.05); display:flex; justify-content:space-between; align-items:center;">
+                            <h4 style="font-size:0.9rem; font-weight:600; margin:0;">Notifications</h4>
+                            <span style="font-size:0.75rem; color:var(--primary); cursor:pointer;" onclick="clearNotifications()">Clear All</span>
+                        </div>
+                        <div id="notif-list" class="notif-list" style="max-height:300px; overflow-y:auto;">
+                            <p class="no-notif" style="padding:20px; text-align:center; color:var(--text-muted); font-size:0.9rem;">No new notifications</p>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="launch-content">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals & Hidden Forms -->
+    <!-- Bed Modal -->
+    <div id="bedModal" class="hc-modal">
+        <div class="hc-modal-content glass-card">
+            <span class="hc-close" onclick="closeModal('bedModal')">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Promote Modal -->
+    <div id="promoteModal" class="hc-modal">
+        <div class="hc-modal-content glass-card" style="max-width:400px;">
+            <span class="hc-close" onclick="closeModal('promoteModal')">&times;</span>
+            <div id="promoteModalBody">
+                <h2 id="promotePatientName" style="font-family:var(--font-heading); font-size:1.4rem; margin-bottom:5px;"></h2>
+                <p id="promotePatientCondition" style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;"></p>
+                <div class="hc-form-group">
+                    <label>Select Allocation Unit</label>
+                    <select id="promoteBedSelect" class="hc-input"></select>
+                </div>
+                <button class="btn-primary" style="width: 100%; margin-top:20px;" onclick="confirmPromote()">Confirm Admission</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Extend Stay Modal -->
+     <div id="extendStayModal" class="hc-modal">
+        <div class="hc-modal-content glass-card" style="max-width:450px;">
+            <span class="hc-close" onclick="closeModal('extendStayModal')">&times;</span>
+            <div id="extendStayModalBody">
+                <h2 style="font-family:var(--font-heading); font-size:1.5rem; margin-bottom:5px;">Adjust Patient Stay</h2>
+                <h3 id="extendPatientName" style="color:var(--primary); font-size:1.1rem; margin-bottom:10px;"></h3>
+                <p id="extendPatientInfo" style="color:var(--text-muted); font-size:0.9rem; margin-bottom:15px;"></p>
+                
+                <div class="hc-form-group">
+                    <label>Updated Predicted Discharge</label>
+                    <input type="date" id="extendNewDate" class="hc-input">
+                </div>
+                <div class="hc-form-group">
+                    <label>Relocate to Different Unit (Optional)</label>
+                    <select id="extendBedSelect" class="hc-input"></select>
+                </div>
+                <button class="btn-primary" style="width: 100%; margin-top:20px;" onclick="confirmExtendStay()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hidden Bridge Forms -->
+    <form id="dischargeForm" asp-controller="Admissions" asp-action="Discharge" method="post" style="display:none;"><input type="hidden" name="id" id="dischargeAdmissionId" /></form>
+    <form id="completeCleaningForm" asp-controller="Admissions" asp-action="CompleteCleaning" method="post" style="display:none;"><input type="hidden" name="bedId" id="completeCleaningBedId" /></form>
+    <div id="updateAdmissionModal" style="display:none;">
+        <form id="updateAdmissionForm" asp-controller="Admissions" asp-action="Update" method="post">
+            <input type="hidden" name="id" id="updateAdmissionId" />
+            <input type="hidden" name="predictedDischargeDate" id="updatePredictedDate" />
+            <input type="hidden" name="bedId" id="updateBedId" />
+        </form>
+    </div>
+    <form id="promoteForm" asp-controller="Admissions" asp-action="Promote" method="post" style="display:none;"><input type="hidden" name="id" id="promoteWaitlistId" /><input type="hidden" name="bedId" id="promoteBedId" /></form>
+
+    <!-- Warning Popup -->
+    <div id="warningPopup" class="hc-modal">
+        <div class="hc-modal-content glass-card" style="max-width:400px; text-align:center;">
+            <div style="font-size:3rem; margin-bottom:15px; color:var(--accent-3);">⚠️</div>
+            <h2 id="warningPopupTitle" style="font-family:var(--font-heading); font-size:1.3rem; margin-bottom:10px;">Warning</h2>
+            <p id="warningPopupMessage" style="color:var(--text-main); font-size:1rem; margin-bottom:25px;"></p>
+            <button class="btn-primary" onclick="closeWarningPopup()" style="background:var(--accent-3); border:none; box-shadow:var(--shadow-out);">OK</button>
+        </div>
+    </div>
+
+    <div id="hc-notification-container"></div>
+    
+    <script>
+        // Clock
+        function updateClock() {
+            const now = new Date();
+            const clockEl = document.getElementById('digital-clock');
+            if (clockEl) clockEl.innerText = now.toLocaleTimeString();
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Theme Toggle (Kept here as it's layout specific)
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('dark-mode');
+            const isDark = body.classList.contains('dark-mode');
+            localStorage.setItem('mediflow_theme', isDark ? 'dark' : 'light');
+            
+            const icon = document.getElementById('theme-icon');
+            if(icon) {
+                 icon.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+            }
+            if(window.updateCharts) window.updateCharts(); 
+        }
+
+        (function() {
+            if (localStorage.getItem('mediflow_theme') === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+        })();
+        
+        // Modal Utils
+        function closeModal(id) { 
+            const el = document.getElementById(id);
+            if(el) el.style.display = 'none'; 
+        }
+
+        function showWarningPopup(msg) {
+            document.getElementById('warningPopupMessage').innerText = msg;
+            document.getElementById('warningPopup').style.display = 'block';
+            
+            // Trigger Voice Alert (Using global from app.js)
+            if(window.speakWarning) {
+                window.speakWarning("Warning. " + msg);
+            }
+        }
+        
+        function closeWarningPopup() { 
+            document.getElementById('warningPopup').style.display = 'none'; 
+            if(window.speechSynthesis) window.speechSynthesis.cancel(); 
+        }
+
+        // Voice Test
+        function testVoice() {
+            if(window.speakWarning) {
+                window.speakWarning("Voice system check. Audio is functional.");
+                window.showNotification("Testing Voice System...", "info");
+            } else {
+                alert("Voice function not loaded!");
+            }
+        }
+    </script>
+
+    <!-- Core Libs (CDNs for reliability) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/6.0.1/signalr.min.js"></script>
+    
+    <!-- Feature Libs -->
+
+    
+    <!-- Main App Logic (Latest Version) -->
+    <script src="~/js/app.js?v=8"></script>
+    
+    <script>
+        function toggleSidebar() {
+            document.body.classList.toggle('sidebar-collapsed');
+        }
+    </script>
+    
+    <style>
+        /* Sidebar Toggle Styles */
+        body.sidebar-collapsed .hospital-sidebar {
+            width: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        body.sidebar-collapsed .main-workspace {
+            margin-left: 0;
+            width: 100%;
+        }
+    </style>
+    
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        // Server Messages & Init
+        document.addEventListener('DOMContentLoaded', () => {
+            @if (TempData["Popup"] != null) { <text>showWarningPopup("@TempData["Popup"]");</text> }
+             const isDark = document.body.classList.contains('dark-mode');
+             const icon = document.getElementById('theme-icon');
+             if(icon) icon.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+        });
+        
+         // Notification Logic
+         function toggleNotificationPanel() {
+            const p = document.getElementById('notification-panel');
+            if(p) p.style.display = p.style.display === 'none' ? 'block' : 'none';
+         }
+         function clearNotifications() {
+             const list = document.getElementById('notif-list');
+             if(list) list.innerHTML = '<p class="no-notif" style="padding:20px; text-align:center; color:var(--text-muted);">No new notifications</p>';
+         }
+    </script>
+</body>
+</html>

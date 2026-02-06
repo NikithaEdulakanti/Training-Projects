@@ -1,0 +1,280 @@
+@using HospitalBedManagement.Models
+@model HospitalBedManagement.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Patient List";
+}
+
+<section id="patientList" class="view-section active">
+    <div class="content-card glass-card">
+        <div style="padding: 15px; border-bottom: 1px solid var(--border-glass);">
+            <input type="text"
+                   id="patientSearch"
+                   placeholder="Search by Name or Bed Code..."
+                   class="clean-input"
+                   style="width:100%;max-width:400px;padding:10px;border-radius:8px;border:1px solid var(--border-glass);">
+        </div>
+
+        <table class="simple-table">
+            <thead>
+                <tr>
+                    <th>S.No</th>
+                    <th>Patient Name</th>
+                    <th>Diagnosis</th>
+                    <th>Adm. Time</th>
+                    <th>Stay Duration</th>
+                    <th>Est. Discharge</th>
+                    <th>Location</th>
+                    <th>Control</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    int p = 1;
+                }
+                @foreach (var adm in Model.ActiveAdmissions)
+                {
+                    <tr data-adm-id="@adm.Id">
+                        <td>@p</td>
+                        <td><strong>@(adm.Patient?.Name ?? "Unknown")</strong></td>
+                        <td>@(adm.Patient?.MedicalCondition ?? "N/A")</td>
+                        <td>@adm.AdmissionDate.ToShortTimeString()</td>
+                        <td>@((DateTime.UtcNow - adm.AdmissionDate).Days) Days</td>
+                        <td>@adm.PredictedDischargeDate.ToShortDateString()</td>
+                        <td>
+                            <span style="background:var(--primary-glow);padding:4px 8px;border-radius:6px;font-weight:700;">
+                                @(adm.Bed?.BedNumber ?? "N/A")
+                            </span>
+                        </td>
+                        <td style="display:flex;gap:10px;">
+                            <button class="btn-primary btn-sml" 
+                                    style="background:var(--accent-2); border:1px solid var(--accent-2); color:white;"
+                                    onclick="location.href='/Home/PatientDetails/@(adm.Patient?.Id ?? 0)'">
+                                <i class="fa-solid fa-eye"></i> Details
+                            </button>
+
+                            <button class="btn-primary btn-sml"
+                                    style="background:blue;border:1px solid var(--border-active);"
+                                    onclick="openExtendStay(@adm.Id)">
+                                Extend
+                            </button>
+
+                            <button class="btn-primary btn-sml"
+                                    style="background:var(--primary); border:1px solid var(--border-active);"
+                                    onclick="viewHistory(@adm.PatientId)">
+                                <i class="fa-solid fa-clock-rotate-left"></i> History
+                            </button>
+
+                            <form asp-controller="Admissions"
+                                  asp-action="Discharge"
+                                  asp-route-id="@adm.Id"
+                                  method="post"
+                                  style="display:inline;"
+                                  onsubmit="return confirm('Confirm Discharge?');">
+                                <button type="submit"
+                                        class="btn-primary btn-sml"
+                                        style="background:rgba(239,68,68,0.1);color:#ef4444;">
+                                    Discharge
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    p++;
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ================= EXTEND STAY MODAL ================= -->
+<div id="extendStayModal" class="hc-modal">
+    <div class="hc-modal-content glass-card">
+        <span class="hc-close" onclick="closeExtendModal()">&times;</span>
+
+        <h3 id="extendPatientName" style="margin-bottom:10px;"></h3>
+
+        <input type="hidden" id="extendAdmissionId" />
+
+        <div class="form-item">
+            <label>New Predicted Discharge Date</label>
+            @* <input type="date" id="extendNewDate" /> *@
+            <input type="date"
+                   id="extendNewDate"
+                   min="@DateTime.Now.ToString("yyyy-MM-dd")"
+                   required />
+        </div>
+
+        <div class="form-item">
+            <label>Change Bed (Optional)</label>
+            <select id="extendBedSelect">
+                <option value="">-- Keep Same Bed --</option>
+            </select>
+        </div>
+
+        <button class="btn-primary" onclick="confirmExtendStay()">SAVE CHANGES</button>
+    </div>
+</div>
+
+<!-- ================= HISTORY MODAL ================= -->
+<div id="historyModal" class="hc-modal">
+    <div class="hc-modal-content glass-card" style="max-width: 600px;">
+        <span class="hc-close" onclick="closeHistoryModal()">&times;</span>
+        <h3 style="color:var(--primary-dark); border-bottom:1px solid var(--border-glass); padding-bottom:10px;">Patient History</h3>
+        
+        <div id="historyTimeline" style="max-height:400px; overflow-y:auto; margin-top:15px;">
+            <!-- Populated by JS -->
+            <div style="text-align:center; padding:20px;">Loading...</div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // DATA
+        window.allAdmissions = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.ActiveAdmissions));
+        window.allBeds = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Beds));
+
+        // SEARCH
+        document.getElementById('patientSearch')?.addEventListener('keyup', function () {
+            const filter = this.value.toLowerCase();
+            document.querySelectorAll('#patientList tbody tr').forEach(r => {
+                r.style.display =
+                    r.innerText.toLowerCase().includes(filter) ? '' : 'none';
+            });
+        });
+
+        // OPEN EXTEND MODAL
+        function openExtendStay(id) {
+            const adm = allAdmissions.find(a => a.id === id || a.Id === id);
+            if (!adm) return;
+
+            document.getElementById('extendAdmissionId').value = id;
+            document.getElementById('extendPatientName').innerText =
+                adm.patient?.name || adm.Patient?.Name || 'Patient';
+
+            const d = new Date(adm.predictedDischargeDate || adm.PredictedDischargeDate);
+            document.getElementById('extendNewDate').value =
+                d.toISOString().split('T')[0];
+
+            populateBedSelects(adm.bedId || adm.BedId);
+
+            document.getElementById('extendStayModal').style.display = 'block';
+        }
+
+        function closeExtendModal() {
+            document.getElementById('extendStayModal').style.display = 'none';
+        }
+
+        // POPULATE BED DROPDOWN
+        function populateBedSelects(currentBedId) {
+            const sel = document.getElementById('extendBedSelect');
+            sel.innerHTML = '<option value="">-- Keep Same Bed --</option>';
+
+            allBeds.forEach(b => {
+                if (b.status === 0 || b.id === currentBedId || b.Id === currentBedId) {
+                    const opt = document.createElement('option');
+                    opt.value = b.id || b.Id;
+                    opt.text = `Unit ${b.bedNumber || b.BedNumber}`;
+                    sel.appendChild(opt);
+                }
+            });
+        }
+
+        // SAVE EXTEND STAY
+        async function confirmExtendStay() {
+            const id = document.getElementById('extendAdmissionId').value;
+            const dateVal = document.getElementById('extendNewDate').value;
+            const bedVal = document.getElementById('extendBedSelect').value;
+
+            if (!id || !dateVal) {
+                alert("Invalid data");
+                return;
+            }
+
+            const fd = new FormData();
+            fd.append("id", id);
+            fd.append("predictedDischargeDate", dateVal);
+            if (bedVal) fd.append("bedId", bedVal);
+
+            const res = await fetch('/Admissions/Update', {
+                method: 'POST',
+                body: fd
+            });
+
+            const result = await res.json();
+            alert(result.message);
+
+            if (result.success) {
+                location.reload();
+            }
+        }
+
+
+        // HISTORY VIEW
+        // Use Url.Action to generate the correct route and include credentials for auth cookies.
+        const getLogsUrl = '@Url.Action("GetLogs", "Admissions")';
+
+        async function viewHistory(patientId) {
+            document.getElementById('historyModal').style.display = 'block';
+            const container = document.getElementById('historyTimeline');
+            container.innerHTML = '<div style="text-align:center; padding:20px;">Loading...</div>';
+
+            // Guard: invalid/unknown patient id
+            if (!patientId || patientId <= 0) {
+                container.innerHTML = '<div style="text-align:center; color:var(--text-muted);">No history available for this patient.</div>';
+                return;
+            }
+
+            try {
+                const url = `${getLogsUrl}?patientId=${encodeURIComponent(patientId)}`;
+                const res = await fetch(url, { credentials: 'same-origin' });
+
+                // Detect redirects to login or HTML responses
+                const contentType = res.headers.get('content-type') || '';
+                if (contentType.indexOf('text/html') !== -1) {
+                    container.innerHTML = '<div style="color:red; text-align:center;">Session expired or login required.</div>';
+                    return;
+                }
+
+                if (!res.ok) {
+                    container.innerHTML = `<div style="color:red; text-align:center;">Failed to load history: ${res.status} ${res.statusText}</div>`;
+                    return;
+                }
+
+                const logs = await res.json();
+                console.log("DEBUG: History Logs received:", logs); // DEBUG LOG
+
+                if (!logs || logs.length === 0) {
+                    container.innerHTML = '<div style="text-align:center; color:var(--text-muted);">No history found.</div>';
+                    return;
+                }
+
+                let html = '<ul style="list-style:none; padding:0;">';
+                logs.forEach(l => {
+                    const ts = l.timestamp || l.Timestamp;
+                    const evt = l.event || l.Event || "Event";
+                    const det = l.details || l.Details || "";
+
+                    const date = ts ? new Date(ts).toLocaleString() : "Unknown Date";
+                    
+                    html += `
+                        <li style="margin-bottom:15px; border-left:2px solid var(--primary); padding-left:15px;">
+                            <div style="font-weight:700; color:var(--primary-dark);">${evt}</div>
+                            <small style="color:var(--text-muted);">${date}</small>
+                            <div style="margin-top:5px;">${det}</div>
+                        </li>
+                    `;
+                });
+                html += '</ul>';
+                container.innerHTML = html;
+
+            } catch(e) {
+                console.error("History load error:", e);
+                container.innerHTML = '<div style="color:red; text-align:center;">Failed to load history.</div>';
+            }
+        }
+
+        function closeHistoryModal() {
+            document.getElementById('historyModal').style.display = 'none';
+        }
+    </script>
+}

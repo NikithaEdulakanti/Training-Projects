@@ -1,0 +1,96 @@
+@model HospitalBedManagement.ViewModels.StaffDashboardViewModel
+@{
+    ViewData["Title"] = "Staff Management";
+}
+
+<div class="launch-content">
+    <div class="page-header-simple">
+        <h1><i class="fa-solid fa-user-doctor"></i> Staff Assignment</h1>
+        <p>Manage doctor and nurse assignments for active admissions.</p>
+    </div>
+
+    @if (Model.UnassignedPatients.Any())
+    {
+        <!-- Alert removed as per request to remove assignment features -->
+    }
+
+    <div class="staff-dashboard">
+        <!-- Patient List Only -->
+        <div class="patient-assignment-section" style="width:100%;">
+            <h3 style="color:var(--primary-dark); margin-bottom:20px;">Active Admissions</h3>
+            <div class="glass-card" style="padding:0; overflow:hidden;">
+                <table class="table-hover" style="width:100%;">
+                    <thead style="background:rgba(0,0,0,0.02);">
+                        <tr>
+                            <th style="padding:15px; text-align:left;">Patient</th>
+                            <th style="padding:15px; text-align:left;">Bed</th>
+                            <th style="padding:15px; text-align:left;">Assigned Doctor</th>
+                            <th style="padding:15px; text-align:left;">Assigned Nurse</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var adm in Model.ActiveAdmissions)
+                        {
+                            <tr style="border-bottom:1px solid rgba(0,0,0,0.05);">
+                                <td style="padding:15px;">
+                                    <div style="font-weight:600;">@adm.Patient?.Name</div>
+                                    <small style="color:var(--text-muted);">@adm.Patient?.MedicalCondition</small>
+                                </td>
+                                <td style="padding:15px;">
+                                    <span class="badge" style="background:var(--bg-base); border:1px solid rgba(0,0,0,0.1); color:var(--text-main);">
+                                        Unit @adm.Bed?.BedNumber
+                                    </span>
+                                </td>
+                                <td style="padding:15px;">
+                                    @if (!string.IsNullOrEmpty(adm.AssignedDoctor))
+                                    {
+                                        <div class="staff-pill doctor">
+                                            <i class="fa-solid fa-user-doctor"></i> @adm.AssignedDoctor
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span style="color:var(--accent-1); font-size:0.8rem;">Unassigned</span>
+                                    }
+                                </td>
+                                <td style="padding:15px;">
+                                    @if (!string.IsNullOrEmpty(adm.AssignedNurse))
+                                    {
+                                        <div class="staff-pill nurse">
+                                            <i class="fa-solid fa-user-nurse"></i> @adm.AssignedNurse
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <span style="color:var(--accent-1); font-size:0.8rem;">Unassigned</span>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .badge {
+        padding: 5px 10px;
+        border-radius: 12px;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+    
+    .staff-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 4px 10px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+    }
+    .staff-pill.doctor { background: #e0e7ff; color: #4338ca; }
+    .staff-pill.nurse { background: #dcfce7; color: #15803d; }
+</style>

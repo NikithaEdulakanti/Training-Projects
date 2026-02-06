@@ -1,0 +1,185 @@
+Using launch settings from D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Properties\launchSettings.json...
+Building...
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Controllers\HomeController.cs(66,67): warning CS8625: Cannot convert null literal to non-nullable reference type. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Services\AuditService.cs(20,87): warning CS8625: Cannot convert null literal to non-nullable reference type. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Controllers\TestAuditController.cs(25,86): warning CS8602: Dereference of a possibly null reference. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Controllers\ReportsController.cs(83,66): warning CS8629: Nullable value type may be null. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Controllers\AdmissionsController.cs(83,27): warning CS8600: Converting null literal or possible null value to non-nullable type. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Services\ResilientHospitalService.cs(108,31): warning CS8600: Converting null literal or possible null value to non-nullable type. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Services\ResilientHospitalService.cs(109,34): warning CS8600: Converting null literal or possible null value to non-nullable type. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Services\ResilientHospitalService.cs(119,35): warning CS8600: Converting null literal or possible null value to non-nullable type. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Services\ResilientHospitalService.cs(120,38): warning CS8600: Converting null literal or possible null value to non-nullable type. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Services\ResilientHospitalService.cs(131,30): warning CS8601: Possible null reference assignment. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Services\ResilientHospitalService.cs(134,40): warning CS8601: Possible null reference assignment. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Views\Shared\_Layout.cshtml(100,26): warning CS8602: Dereference of a possibly null reference. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Views\Admissions\DischargeSummary.cshtml(14,33): warning CS8602: Dereference of a possibly null reference. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Views\Admissions\DischargeSummary.cshtml(201,28): warning CS8602: Dereference of a possibly null reference. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Views\Admissions\DischargeSummary.cshtml(232,28): warning CS8602: Dereference of a possibly null reference. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Views\Admissions\DischargeSummary.cshtml(6,9): warning CS0219: The variable 'contact' is assigned but its value is never used [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Controllers\AdmissionsController.cs(219,26): warning CS8601: Possible null reference assignment. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Controllers\AdmissionsController.cs(220,36): warning CS8601: Possible null reference assignment. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Controllers\AdmissionsController.cs(262,13): warning CS8602: Dereference of a possibly null reference. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Controllers\AdmissionsController.cs(267,59): warning CS8602: Dereference of a possibly null reference. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Services\AnalyticsService.cs(41,52): warning CS8602: Dereference of a possibly null reference. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Models\PatientLog.cs(9,23): warning CS8618: Non-nullable property 'PatientName' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Models\PatientLog.cs(10,23): warning CS8618: Non-nullable property 'Event' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Models\PatientLog.cs(11,23): warning CS8618: Non-nullable property 'Details' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Controllers\HousekeepingController.cs(47,42): warning CS1998: This async method lacks 'await' operators and will run synchronously. Consider using the 'await' operator to await non-blocking API calls, or 'await Task.Run(...)' to do CPU-bound work on a background thread. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Models\AuditLog.cs(8,23): warning CS8618: Non-nullable property 'Action' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Models\AuditLog.cs(9,23): warning CS8618: Non-nullable property 'Details' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Models\AuditLog.cs(10,23): warning CS8618: Non-nullable property 'PerformedBy' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Models\AuditLog.cs(14,23): warning CS8618: Non-nullable property 'EntityType' must contain a non-null value when exiting constructor. Consider adding the 'required' modifier or declaring the property as nullable. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Controllers\AdmissionsController.cs(667,13): warning CS8602: Dereference of a possibly null reference. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Controllers\AdmissionsController.cs(674,56): warning CS8602: Dereference of a possibly null reference. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\Controllers\HomeController.cs(221,33): warning CS8620: Argument of type 'IIncludableQueryable<Patient, ICollection<Admission>?>' cannot be used for parameter 'source' of type 'IIncludableQueryable<Patient, IEnumerable<Admission>>' in 'IIncludableQueryable<Patient, Bed?> EntityFrameworkQueryableExtensions.ThenInclude<Patient, Admission, Bed?>(IIncludableQueryable<Patient, IEnumerable<Admission>> source, Expression<Func<Admission, Bed?>> navigationPropertyPath)' due to differences in the nullability of reference types. [D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement.csproj]
+--- STARTING DB INITIALIZATION ---
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (10ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT 1
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (21ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      
+      IF EXISTS
+          (SELECT *
+           FROM [sys].[objects] o
+           WHERE [o].[type] = 'U'
+           AND [o].[is_ms_shipped] = 0
+           AND NOT EXISTS (SELECT *
+               FROM [sys].[extended_properties] AS [ep]
+               WHERE [ep].[major_id] = [o].[object_id]
+                   AND [ep].[minor_id] = 0
+                   AND [ep].[class] = 1
+                   AND [ep].[name] = N'microsoft_database_tools_support'
+          )
+      )
+      SELECT 1 ELSE SELECT 0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      
+                          CREATE OR ALTER TRIGGER HBM.trg_PreventDelete_Audit 
+                          ON HBM.AuditLogs 
+                          INSTEAD OF DELETE 
+                          AS 
+                          BEGIN 
+                              RAISERROR('Deletion from Audit Logs is strictly prohibited!', 16, 1); 
+                              ROLLBACK TRANSACTION; 
+                          END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      
+                          CREATE OR ALTER TRIGGER HBM.trg_PreventDelete_Discharged 
+                          ON HBM.DischargedPatients 
+                          INSTEAD OF DELETE 
+                          AS 
+                          BEGIN 
+                              RAISERROR('Deletion from Archives is strictly prohibited!', 16, 1); 
+                              ROLLBACK TRANSACTION; 
+                          END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      
+                          CREATE OR ALTER VIEW HBM.v_BedOccupancy AS
+                          SELECT 
+                              b.Ward, 
+                              COUNT(*) as Total, 
+                              SUM(CASE WHEN b.Status = 1 THEN 1 ELSE 0 END) as Occupied,
+                              SUM(CASE WHEN b.Status = 0 THEN 1 ELSE 0 END) as Available
+                          FROM HBM.Beds b
+                          GROUP BY b.Ward
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      
+                          CREATE OR ALTER VIEW HBM.v_DischargedPatients AS
+                          SELECT * FROM HBM.DischargedPatients
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      
+                          CREATE OR ALTER VIEW HBM.v_AuditLogs AS
+                          SELECT * FROM HBM.AuditLogs
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      
+                          CREATE OR ALTER VIEW HBM.v_ActiveAdmissions AS
+                          SELECT 
+                              a.Id, 
+                              p.Name as PatientName, 
+                              b.BedNumber, 
+                              a.AdmissionDate, 
+                              a.PredictedDischargeDate 
+                          FROM HBM.Admissions a
+                          JOIN HBM.Patients p ON a.PatientId = p.Id
+                          JOIN HBM.Beds b ON a.BedId = b.Id
+                          WHERE a.IsDischarged = 0
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      
+                          CREATE OR ALTER PROCEDURE HBM.sp_GetDoctorPatientCount
+                          AS
+                          BEGIN
+                              SELECT s.Name, COUNT(a.Id) as PatientCount
+                              FROM HBM.Staff s
+                              JOIN HBM.Admissions a ON s.Id = a.DoctorId
+                              WHERE s.Role = 0 AND a.IsDischarged = 0
+                              GROUP BY s.Name
+                          END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (2ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [HBM].[Users] AS [u]) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (4ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [HBM].[Staff] AS [s]) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (3ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [HBM].[Beds] AS [b]) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (5ms) [Parameters=[], CommandType='Text', CommandTimeout='30']
+      SELECT CASE
+          WHEN EXISTS (
+              SELECT 1
+              FROM [HBM].[Beds] AS [b]
+              WHERE [b].[Ward] = 4) THEN CAST(1 AS bit)
+          ELSE CAST(0 AS bit)
+      END
+info: Microsoft.EntityFrameworkCore.Database.Command[20101]
+      Executed DbCommand (26ms) [Parameters=[@p0='?' (Size = 4000), @p1='?' (DbType = DateTime2), @p2='?' (DbType = Int32), @p3='?' (DbType = Int32), @p4='?' (Size = 4000), @p5='?' (DbType = DateTime2), @p6='?' (DbType = Int32), @p7='?' (DbType = Int32), @p8='?' (Size = 4000), @p9='?' (DbType = DateTime2), @p10='?' (DbType = Int32), @p11='?' (DbType = Int32), @p12='?' (Size = 4000), @p13='?' (DbType = DateTime2), @p14='?' (DbType = Int32), @p15='?' (DbType = Int32), @p16='?' (Size = 4000), @p17='?' (DbType = DateTime2), @p18='?' (DbType = Int32), @p19='?' (DbType = Int32), @p20='?' (Size = 4000), @p21='?' (DbType = DateTime2), @p22='?' (DbType = Int32), @p23='?' (DbType = Int32), @p24='?' (Size = 4000), @p25='?' (DbType = DateTime2), @p26='?' (DbType = Int32), @p27='?' (DbType = Int32), @p28='?' (Size = 4000), @p29='?' (DbType = DateTime2), @p30='?' (DbType = Int32), @p31='?' (DbType = Int32), @p32='?' (Size = 4000), @p33='?' (DbType = DateTime2), @p34='?' (DbType = Int32), @p35='?' (DbType = Int32), @p36='?' (Size = 4000), @p37='?' (DbType = DateTime2), @p38='?' (DbType = Int32), @p39='?' (DbType = Int32)], CommandType='Text', CommandTimeout='30']
+      SET IMPLICIT_TRANSACTIONS OFF;
+      SET NOCOUNT ON;
+      MERGE [HBM].[Beds] USING (
+      VALUES (@p0, @p1, @p2, @p3, 0),
+      (@p4, @p5, @p6, @p7, 1),
+      (@p8, @p9, @p10, @p11, 2),
+      (@p12, @p13, @p14, @p15, 3),
+      (@p16, @p17, @p18, @p19, 4),
+      (@p20, @p21, @p22, @p23, 5),
+      (@p24, @p25, @p26, @p27, 6),
+      (@p28, @p29, @p30, @p31, 7),
+      (@p32, @p33, @p34, @p35, 8),
+      (@p36, @p37, @p38, @p39, 9)) AS i ([BedNumber], [LastStatusUpdate], [Status], [Ward], _Position) ON 1=0
+      WHEN NOT MATCHED THEN
+      INSERT ([BedNumber], [LastStatusUpdate], [Status], [Ward])
+      VALUES (i.[BedNumber], i.[LastStatusUpdate], i.[Status], i.[Ward])
+      OUTPUT INSERTED.[Id], i._Position;
+--- DB INITIALIZATION COMPLETE ---
+info: Microsoft.Hosting.Lifetime[14]
+      Now listening on: http://localhost:5283
+info: Microsoft.Hosting.Lifetime[0]
+      Application started. Press Ctrl+C to shut down.
+info: Microsoft.Hosting.Lifetime[0]
+      Hosting environment: Development
+info: Microsoft.Hosting.Lifetime[0]
+      Content root path: D:\HospitalBedManagement\HospitalBedManagement\HospitalBedManagement

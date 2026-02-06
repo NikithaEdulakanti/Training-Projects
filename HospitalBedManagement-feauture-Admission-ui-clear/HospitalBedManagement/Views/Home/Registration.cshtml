@@ -1,0 +1,123 @@
+@using HospitalBedManagement.Models
+@model HospitalBedManagement.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Admission";
+}
+
+<!-- Local view styles only: make labels bold & black, inputs/selects clearer and placeholders readable.
+     Added .registration-wrapper to compress and center the form on the page without changing functionality -->
+<style>
+    /* Scope to this form to avoid global changes */
+    .registration-wrapper {
+        max-width: 600px;
+        margin: 10px auto; /* centers horizontally and gives vertical breathing room */
+        padding: 0 10px;
+        box-sizing: border-box;
+    }
+
+    .clean-form label {
+        font-weight: 1000;
+        color: #000000;
+        display: block;
+        margin-bottom: 6px;
+    }
+
+    .clean-form input,
+    .clean-form select {
+        background: #ffffff;
+        color: #000000;
+        border: 1px solid #cfcfcf;
+        padding: 10px 12px;
+        border-radius: 8px;
+        box-shadow: inset 0 1px 3px rgba(0,0,0,0.04);
+        outline: #0000ff;
+        width: 100%;
+        max-width: 480px; /* limit input width so inputs are not full page-wide */
+        box-sizing: border-box;
+        transition: border-color .12s ease, box-shadow .12s ease;
+    }
+
+    .clean-form input:focus,
+    .clean-form select:focus {
+        border-color: #6b7280; /* subtle focus ring */
+        box-shadow: 0 0 0 3px rgba(99,102,241,0.08);
+    }
+
+    /* Make placeholder text slightly dimmer but still readable */
+    .clean-form input::placeholder {
+        color: #7b7b7b;
+        opacity: 1;
+    }
+
+    /* Keep layout spacing consistent */
+    .clean-form .form-item { margin-bottom: 14px; }
+    .clean-form .form-row .form-item { margin-bottom: 0; }
+
+    /* Make the submit button shorter and centered */
+    .clean-form .btn-primary[type="submit"] {
+        width: 240px;
+        display: block;
+        margin: 20px auto 0 auto;
+    }
+</style>
+
+<div class="registration-wrapper">
+    <section id="newAdmission" class="view-section active">
+        <div class="split-layout">
+            <div class="form-container">
+                <form asp-controller="Admissions" asp-action="Create" method="post" class="clean-form glass-card">
+                    <h3 style="font-family:'Outfit'; margin-bottom:10px;">Admission Form</h3>
+                    <div class="form-item">
+                        <label>Full Name</label>
+                        <input type="text" name="Patient.Name" required placeholder="Enter patient name...">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-item">
+                            <label>Age</label>
+                            <input type="number" name="Patient.Age" required min="0" max="120">
+                        </div>
+                        <div class="form-item">
+                            <label>Gender Identification</label>
+                            <select name="Patient.Gender" required>
+                                <option value="">-- Choose --</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-item">
+                        <label>Primary Condition / Reason</label>
+                        <input type="text" name="Patient.MedicalCondition" id="patientCondition" required placeholder="Observation, Trauma, Routine...">
+                    </div>
+                    <div class="form-item">
+                        <label>Assigned Care Unit</label>
+                        <select name="BedId" id="bedSelect" required></select>
+                    </div>
+                    <div class="form-item">
+                        <label>Predicted Discharge Schedule</label>
+                        <input type="date" name="PredictedDischargeDate" id="predictedDischarge" required>
+                    </div>
+                    <button type="submit" class="btn-primary">FINALIZE ADMISSION</button>
+                    <input type="hidden" name="Patient.ContactNumber" value="9998887776" />
+                </form>
+            </div>
+            <div class="visual-container">
+                <h3 style="font-family:'Outfit'; font-size:1.1rem; margin-bottom:15px; color:var(--text-muted);">Floor Allocation Map</h3>
+                <div class="bed-dots-grid glass-card" style="padding:24px;">
+                    @foreach (var bed in Model.Beds)
+                    {
+                        var status = bed.Status == BedStatus.Available ? "free" : "busy";
+                        <div class="bed-dot @status" onclick="assignFromGrid(@bed.Id, this)">@bed.BedNumber</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script>
+        window.allBeds = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Beds, new System.Text.Json.JsonSerializerOptions { PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase }));
+    </script>
+}

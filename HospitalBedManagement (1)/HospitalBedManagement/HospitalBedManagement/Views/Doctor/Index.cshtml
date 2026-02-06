@@ -1,0 +1,69 @@
+@model IEnumerable<HospitalBedManagement.Models.Patient>
+@{
+    ViewData["Title"] = "Doctor's Portal";
+}
+
+<div class="launch-content">
+    <div class="page-header-simple">
+        <h1 style="font-family:'Outfit';">Doctor's Console</h1>
+        <p style="color:var(--text-muted);">Pending Triage & Admission Requests</p>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success glass-card" style="border-left:5px solid var(--accent-success); margin-bottom:20px; padding:15px;">
+            <i class="fa-solid fa-check-circle"></i> @TempData["Success"]
+        </div>
+    }
+
+    <div class="glass-card">
+        <h3 style="margin-bottom:20px; color:var(--text-main);">Waiting Room Queue</h3>
+        <table class="table-hover" style="width:100%; border-collapse:collapse;">
+            <thead>
+                <tr style="border-bottom:2px solid rgba(0,0,0,0.05); text-align:left;">
+                    <th style="padding:15px;">Queue ID</th>
+                    <th style="padding:15px;">Patient Name</th>
+                    <th style="padding:15px;">Details</th>
+                    <th style="padding:15px;">Wait Time</th>
+                    <th style="padding:15px;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="5" style="padding:40px; text-align:center; color:var(--text-muted);">
+                            <i class="fa-solid fa-user-doctor" style="font-size:2rem; margin-bottom:10px; opacity:0.5;"></i><br/>
+                            No patients waiting for triage. Good job!
+                        </td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr style="border-bottom:1px solid rgba(0,0,0,0.05);">
+                            <td style="padding:15px;"><code style="background:var(--bg-deep); padding:2px 6px; border-radius:4px;">#@item.Id</code></td>
+                            <td style="padding:15px;">
+                                <div style="font-weight:600;">@item.FirstName @item.LastName</div>
+                                <div style="font-size:0.8rem; color:var(--text-muted);">@item.OfficialId</div>
+                            </td>
+                            <td style="padding:15px;">
+                                <div><i class="fa-solid fa-venus-mars"></i> @item.Gender, @item.Age yrs</div>
+                                <div style="font-size:0.8rem; color:var(--text-muted);">Group: @(item.BloodGroup ?? "Unknown")</div>
+                            </td>
+                             <td style="padding:15px;">
+                                <span style="font-size:0.85rem; color:var(--text-muted);">Just arrived</span>
+                            </td>
+                            <td style="padding:15px;">
+                                <a asp-action="Triage" asp-route-id="@item.Id" class="btn-primary" style="padding:6px 15px; text-decoration:none;">
+                                    <i class="fa-solid fa-stethoscope"></i> Examine
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

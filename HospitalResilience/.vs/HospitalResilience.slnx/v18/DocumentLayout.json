@@ -1,0 +1,181 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Edulakanti Nikitha Projects\\HospitalResilience\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{CED068B8-B7EC-4714-8E42-42D2F73C1EC7}|HospitalResilience\\HospitalResilience.csproj|c:\\edulakanti nikitha projects\\hospitalresilience\\hospitalresilience\\services\\doctorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CED068B8-B7EC-4714-8E42-42D2F73C1EC7}|HospitalResilience\\HospitalResilience.csproj|solutionrelative:hospitalresilience\\services\\doctorservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CED068B8-B7EC-4714-8E42-42D2F73C1EC7}|HospitalResilience\\HospitalResilience.csproj|c:\\edulakanti nikitha projects\\hospitalresilience\\hospitalresilience\\controllers\\labcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CED068B8-B7EC-4714-8E42-42D2F73C1EC7}|HospitalResilience\\HospitalResilience.csproj|solutionrelative:hospitalresilience\\controllers\\labcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CED068B8-B7EC-4714-8E42-42D2F73C1EC7}|HospitalResilience\\HospitalResilience.csproj|c:\\edulakanti nikitha projects\\hospitalresilience\\hospitalresilience\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CED068B8-B7EC-4714-8E42-42D2F73C1EC7}|HospitalResilience\\HospitalResilience.csproj|solutionrelative:hospitalresilience\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CED068B8-B7EC-4714-8E42-42D2F73C1EC7}|HospitalResilience\\HospitalResilience.csproj|c:\\edulakanti nikitha projects\\hospitalresilience\\hospitalresilience\\services\\notificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CED068B8-B7EC-4714-8E42-42D2F73C1EC7}|HospitalResilience\\HospitalResilience.csproj|solutionrelative:hospitalresilience\\services\\notificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CED068B8-B7EC-4714-8E42-42D2F73C1EC7}|HospitalResilience\\HospitalResilience.csproj|c:\\edulakanti nikitha projects\\hospitalresilience\\hospitalresilience\\services\\labservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CED068B8-B7EC-4714-8E42-42D2F73C1EC7}|HospitalResilience\\HospitalResilience.csproj|solutionrelative:hospitalresilience\\services\\labservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CED068B8-B7EC-4714-8E42-42D2F73C1EC7}|HospitalResilience\\HospitalResilience.csproj|c:\\edulakanti nikitha projects\\hospitalresilience\\hospitalresilience\\controllers\\mocklabservicecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CED068B8-B7EC-4714-8E42-42D2F73C1EC7}|HospitalResilience\\HospitalResilience.csproj|solutionrelative:hospitalresilience\\controllers\\mocklabservicecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CED068B8-B7EC-4714-8E42-42D2F73C1EC7}|HospitalResilience\\HospitalResilience.csproj|c:\\edulakanti nikitha projects\\hospitalresilience\\hospitalresilience\\models\\servicestatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CED068B8-B7EC-4714-8E42-42D2F73C1EC7}|HospitalResilience\\HospitalResilience.csproj|solutionrelative:hospitalresilience\\models\\servicestatus.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CED068B8-B7EC-4714-8E42-42D2F73C1EC7}|HospitalResilience\\HospitalResilience.csproj|c:\\edulakanti nikitha projects\\hospitalresilience\\hospitalresilience\\models\\labresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CED068B8-B7EC-4714-8E42-42D2F73C1EC7}|HospitalResilience\\HospitalResilience.csproj|solutionrelative:hospitalresilience\\models\\labresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CED068B8-B7EC-4714-8E42-42D2F73C1EC7}|HospitalResilience\\HospitalResilience.csproj|c:\\edulakanti nikitha projects\\hospitalresilience\\hospitalresilience\\hospitalresilience.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|",
+      "RelativeMoniker": "D:0:0:{CED068B8-B7EC-4714-8E42-42D2F73C1EC7}|HospitalResilience\\HospitalResilience.csproj|solutionrelative:hospitalresilience\\hospitalresilience.csproj||{FA3CD31E-987B-443A-9B81-186104E8DAC1}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 2,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DoctorService.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\HospitalResilience\\HospitalResilience\\Services\\DoctorService.cs",
+              "RelativeDocumentMoniker": "HospitalResilience\\Services\\DoctorService.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\HospitalResilience\\HospitalResilience\\Services\\DoctorService.cs",
+              "RelativeToolTip": "HospitalResilience\\Services\\DoctorService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T07:00:51.139Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "NotificationService.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\HospitalResilience\\HospitalResilience\\Services\\NotificationService.cs",
+              "RelativeDocumentMoniker": "HospitalResilience\\Services\\NotificationService.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\HospitalResilience\\HospitalResilience\\Services\\NotificationService.cs",
+              "RelativeToolTip": "HospitalResilience\\Services\\NotificationService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T06:56:24.548Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "LabController.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\HospitalResilience\\HospitalResilience\\Controllers\\LabController.cs",
+              "RelativeDocumentMoniker": "HospitalResilience\\Controllers\\LabController.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\HospitalResilience\\HospitalResilience\\Controllers\\LabController.cs",
+              "RelativeToolTip": "HospitalResilience\\Controllers\\LabController.cs",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAqwE0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T06:29:16.322Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\HospitalResilience\\HospitalResilience\\Program.cs",
+              "RelativeDocumentMoniker": "HospitalResilience\\Program.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\HospitalResilience\\HospitalResilience\\Program.cs",
+              "RelativeToolTip": "HospitalResilience\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T06:28:37.005Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "LabService.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\HospitalResilience\\HospitalResilience\\Services\\LabService.cs",
+              "RelativeDocumentMoniker": "HospitalResilience\\Services\\LabService.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\HospitalResilience\\HospitalResilience\\Services\\LabService.cs",
+              "RelativeToolTip": "HospitalResilience\\Services\\LabService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAG0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T06:27:33.886Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "MockLabServiceController.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\HospitalResilience\\HospitalResilience\\Controllers\\MockLabServiceController.cs",
+              "RelativeDocumentMoniker": "HospitalResilience\\Controllers\\MockLabServiceController.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\HospitalResilience\\HospitalResilience\\Controllers\\MockLabServiceController.cs",
+              "RelativeToolTip": "HospitalResilience\\Controllers\\MockLabServiceController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T06:26:08.249Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ServiceStatus.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\HospitalResilience\\HospitalResilience\\Models\\ServiceStatus.cs",
+              "RelativeDocumentMoniker": "HospitalResilience\\Models\\ServiceStatus.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\HospitalResilience\\HospitalResilience\\Models\\ServiceStatus.cs",
+              "RelativeToolTip": "HospitalResilience\\Models\\ServiceStatus.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T06:25:05.737Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "LabResult.cs",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\HospitalResilience\\HospitalResilience\\Models\\LabResult.cs",
+              "RelativeDocumentMoniker": "HospitalResilience\\Models\\LabResult.cs",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\HospitalResilience\\HospitalResilience\\Models\\LabResult.cs",
+              "RelativeToolTip": "HospitalResilience\\Models\\LabResult.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-21T06:24:09.137Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "HospitalResilience",
+              "DocumentMoniker": "C:\\Edulakanti Nikitha Projects\\HospitalResilience\\HospitalResilience\\HospitalResilience.csproj",
+              "RelativeDocumentMoniker": "HospitalResilience\\HospitalResilience.csproj",
+              "ToolTip": "C:\\Edulakanti Nikitha Projects\\HospitalResilience\\HospitalResilience\\HospitalResilience.csproj",
+              "RelativeToolTip": "HospitalResilience\\HospitalResilience.csproj",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-01-21T06:21:49.512Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

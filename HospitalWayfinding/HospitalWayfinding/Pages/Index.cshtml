@@ -1,0 +1,197 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Hospital Wayfinding";
+}
+
+<div class="text-center animate-fade-in">
+    <h1 class="display-4">Hospital Navigator</h1>
+    <p class="lead" style="color: var(--text-muted);">Find your way around with real-time navigation.</p>
+
+    <div class="controls-panel">
+        <div class="form-group">
+            <label for="startSelect">Start Location</label>
+            <select id="startSelect">
+                <!-- Populated by JS -->
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="endSelect">Destination</label>
+            <select id="endSelect">
+                <!-- Populated by JS -->
+            </select>
+        </div>
+        
+        <div class="form-group d-flex gap-2">
+            <button class="btn btn-primary flex-grow-1" id="navBtn" onclick="navigate()">
+                Start 
+                <i class="bi bi-play-fill ms-1"></i>
+            </button>
+            <button class="btn btn-secondary d-none" id="pauseBtn" onclick="togglePause()">
+                Pause 
+                <i class="bi bi-pause-fill ms-1"></i>
+            </button>
+            <button class="btn btn-danger d-none" id="stopBtn" onclick="stopNavigation()">
+                Stop 
+                <i class="bi bi-stop-fill ms-1"></i>
+            </button>
+        </div>
+
+        <div class="form-group" style="min-width: 150px;">
+            <label for="speedRange">Speed: <span id="speedValue">2</span>x</label>
+            <input type="range" class="form-range" id="speedRange" min="1" max="10" value="2" oninput="updateSpeed(this.value)">
+        </div>
+    </div>
+
+    <div class="map-container">
+        <canvas id="mapCanvas"></canvas>
+        
+        <!-- Real-Time Navigation Dashboard -->
+        <div id="navDashboard" class="nav-overlay d-none">
+            <div class="nav-instruction-card">
+                <div class="nav-icon"><i class="bi bi-compass"></i></div>
+                <div class="nav-text">
+                    <div id="navInstruction" class="nav-main-text">Starting navigation...</div>
+                    <div class="nav-sub-text">Follow the blue path</div>
+                </div>
+            </div>
+            <div class="nav-stats">
+                <div class="stat-item">
+                    <span class="stat-label">DISTANCE</span>
+                    <span id="navDistance" class="stat-value">0m</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-label">ETA</span>
+                    <span id="navEta" class="stat-value">0s</span>
+                </div>
+            </div>
+        </div>
+
+        <div id="coordDisplayContainer" style="position: absolute; bottom: 10px; right: 10px; display: flex; flex-direction: column; gap: 5px; z-index: 10;">
+            <div id="hoverDisplay" style="background: rgba(0,0,0,0.7); padding: 5px 10px; border-radius: 5px; font-family: monospace; font-size: 11px; color: var(--primary-color);">
+                Hover: x=0, y=0
+            </div>
+            <div id="userDisplay" style="background: rgba(0,0,0,0.7); padding: 5px 10px; border-radius: 5px; font-family: monospace; font-size: 11px; color: var(--accent-color); display: none;">
+                User: x=0, y=0
+            </div>
+            <div id="clickDisplay" style="background: rgba(0,0,0,0.8); padding: 5px 10px; border-radius: 5px; font-family: monospace; font-size: 12px; color: white; border: 1px solid var(--primary-color);">
+                Click map to select room
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/wayfinding.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mapData = @Html.Raw(Model.MapDataJson);
+            const map = new HospitalMap('mapCanvas', mapData, '/images/hospital_map.png');
+
+            // Populate Selects
+            const startSelect = document.getElementById('startSelect');
+            const endSelect = document.getElementById('endSelect');
+            
+            mapData.forEach(node => {
+                // Only add Rooms and Entrances to dropdowns
+                if (node.type !== 'Hallway') {
+                    const option1 = new Option(node.name, node.id);
+                    const option2 = new Option(node.name, node.id);
+                    startSelect.add(option1);
+                    endSelect.add(option2);
+                }
+            });
+
+            // Default selection
+            if (startSelect.options.length > 0) startSelect.selectedIndex = 0;
+            if (endSelect.options.length > 1) endSelect.selectedIndex = 1;
+
+            window.navigate = function() {
+                const startId = startSelect.value;
+                const endId = endSelect.value;
+                
+                const path = map.findPath(startId, endId);
+                
+                if (path) {
+                    map.startNavigation(path);
+                    updateUIState(true);
+                } else {
+                    alert("No path found!");
+                }
+            };
+
+            window.togglePause = function() {
+                const isPaused = map.togglePause();
+                const pauseBtn = document.getElementById('pauseBtn');
+                pauseBtn.innerHTML = isPaused ? 'Resume <i class="bi bi-play-fill ms-1"></i>' : 'Pause <i class="bi bi-pause-fill ms-1"></i>';
+            };
+
+            window.stopNavigation = function() {
+                map.stopNavigation();
+                updateUIState(false);
+            };
+
+            window.updateSpeed = function(val) {
+                map.animationSpeed = parseInt(val);
+                document.getElementById('speedValue').innerText = val;
+            };
+
+            window.onMouseMoveCoord = function(x, y) {
+                document.getElementById('hoverDisplay').innerText = `Hover: x=${x}, y=${y}`;
+            };
+
+            window.onMapClick = function(x, y) {
+                document.getElementById('clickDisplay').innerHTML = `Selected: x=${x}, y=${y}`;
+                // Copy to clipboard implicitly for ease of use
+                navigator.clipboard.writeText(`x=${x}, y=${y}`).catch(() => {});
+            };
+
+            window.onUserMove = function(x, y) {
+                const userDisplay = document.getElementById('userDisplay');
+                userDisplay.style.display = 'block';
+                userDisplay.innerText = `User: x=${x}, y=${y}`;
+            };
+
+            window.onLiveStatsUpdate = function(stats) {
+                document.getElementById('navInstruction').innerText = stats.instruction;
+                document.getElementById('navDistance').innerText = `${stats.distance}m`;
+                document.getElementById('navEta').innerText = `${stats.eta}s`;
+            };
+
+            window.onArrival = function() {
+                const navInstruction = document.getElementById('navInstruction');
+                navInstruction.innerText = "You have arrived!";
+                navInstruction.classList.add('arrival-text');
+                
+                // Keep showing for a moment then cleanup
+                setTimeout(() => {
+                    if (!map.isNavigating) stopNavigation();
+                }, 4000);
+            };
+
+            function updateUIState(isNavigating) {
+                const navBtn = document.getElementById('navBtn');
+                const pauseBtn = document.getElementById('pauseBtn');
+                const stopBtn = document.getElementById('stopBtn');
+                const navDashboard = document.getElementById('navDashboard');
+                const navInstruction = document.getElementById('navInstruction');
+                
+                if (isNavigating) {
+                    navBtn.classList.add('d-none');
+                    pauseBtn.classList.remove('d-none');
+                    stopBtn.classList.remove('d-none');
+                    navDashboard.classList.remove('d-none');
+                    navInstruction.classList.remove('arrival-text');
+                } else {
+                    navBtn.classList.remove('d-none');
+                    pauseBtn.classList.add('d-none');
+                    stopBtn.classList.add('d-none');
+                    navDashboard.classList.add('d-none');
+                    pauseBtn.innerHTML = 'Pause <i class="bi bi-pause-fill ms-1"></i>';
+                }
+            }
+        });
+    </script>
+}

@@ -1,0 +1,555 @@
+@model HospitalBedManagement.ViewModels.AdmissionViewModel
+@{
+    ViewData["Title"] = "Patient Registration";
+}
+
+<div class="launch-content">
+
+    <div class="form-container registration-container">
+        
+        <!-- === MODE 1: STANDARD ADMISSION === -->
+        <div id="standardMode">
+            <h2 style="margin-bottom:20px; color:var(--primary); font-family:var(--font-heading);">
+                <i class="fa-solid fa-file-medical"></i> New Patient Admission
+            </h2>
+
+            @if ( TempData["Success"] != null)
+            {
+                <div class="alert-success" style="padding:15px; background:var(--accent-success); color:white; border-radius:var(--radius-md); margin-bottom:20px;">
+                    @TempData["Success"]
+                </div>
+            }
+
+            <div class="glass-card" style="margin-bottom:20px; padding:20px; border-left:5px solid var(--primary);">
+                <label style="font-weight:700; margin-bottom:10px; display:block;">
+                    <i class="fa-solid fa-user-doctor"></i> Select Patient from Doctor's Request
+                </label>
+                <select id="reviewedPatientSelect" class="form-control" onchange="autoFillPatient()">
+                    <option value="">-- Select Pending Admission --</option>
+                    <!-- Filled via ViewBag -->
+                </select>
+            </div>
+
+            <form asp-controller="Admissions" asp-action="CreateFromView" method="post" id="mainForm" onsubmit="setClientTime()">
+                <input type="hidden" name="ClientAdmissionTime" id="ClientAdmissionTime" />
+                <input type="hidden" asp-for="ExistingPatientId" id="ExistingPatientId" />
+                
+                <div class="form-group" style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                    <div>
+                        <label class="form-label">First Name</label>
+                        <input asp-for="FirstName" id="FirstName" class="form-control locked-input" placeholder="First Name" readonly tabindex="-1" required />
+                    </div>
+                    <div>
+                        <label class="form-label">Last Name</label>
+                        <input asp-for="LastName" id="LastName" class="form-control locked-input" placeholder="Last Name" readonly tabindex="-1" required />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Age</label>
+                    <input asp-for="Age" id="Age" type="number" class="form-control locked-input" placeholder="Age" readonly tabindex="-1" required />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Gender</label>
+                    <select asp-for="Gender" id="Gender" class="form-control locked-input" style="pointer-events:none; background-color: var(--bg-base); color: var(--text-muted);" tabindex="-1">
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Medical Condition</label>
+                    <textarea asp-for="MedicalCondition" id="MedicalCondition" class="form-control locked-input" rows="3" placeholder="Describe condition..." readonly tabindex="-1" required></textarea>
+                </div>
+
+                <!-- New Fields for Data Persistence -->
+                <div class="form-group" style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                    <div>
+                        <label class="form-label">Blood Group</label>
+                        <select asp-for="BloodGroup" id="BloodGroup" class="form-control locked-input" style="pointer-events:none; background-color: var(--bg-base); color: var(--text-muted);" tabindex="-1">
+                            <option value="">Unknown</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div>
+                         <label class="form-label">Guardian Name</label>
+                         <input asp-for="GuardianName" id="GuardianName" class="form-control locked-input" placeholder="Guardian / Next of Kin" readonly tabindex="-1" />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Address</label>
+                    <input asp-for="Address" id="Address" class="form-control locked-input" placeholder="Full Address" readonly tabindex="-1" />
+                </div>
+
+                <!-- Staff Assignment -->
+                <div class="form-group" style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                    <div>
+                        <label class="form-label">Assigned Doctor</label>
+                        <select asp-for="DoctorId" class="form-control" required>
+                            <option value="">-- Select Specialist --</option>
+                            @if (ViewBag.Doctors != null)
+                            {
+                                foreach (var doc in ViewBag.Doctors)
+                                {
+                                    <option value="@doc.Id">@doc.Name (@doc.Specialty)</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label">Assigned Nurse</label>
+                        <select asp-for="NurseId" class="form-control" required>
+                            <option value="">-- Select Nurse --</option>
+                            @if (ViewBag.Nurses != null)
+                            {
+                                foreach (var nur in ViewBag.Nurses)
+                                {
+                                    <option value="@nur.Id">@nur.Name</option>
+                                }
+                            }
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Triage Priority</label>
+                    <select asp-for="TriagePriority" class="form-control" required>
+                        <option value="0">🟢 Stable</option>
+                        <option value="1">🟠 Serious</option>
+                        <option value="2">🔴 Critical</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Bed Allocation</label>
+                    <div style="display:flex; gap:10px;">
+                        <select asp-for="BedId" id="bedSelect" class="form-control" style="flex:1;">
+                            <option value="">-- Manual Selection --</option>
+                            <!-- Populated by JS -->
+                        </select>
+                        <button type="button" class="btn-primary" 
+                                style="background:var(--accent-2); border:none; width:auto; white-space:nowrap;"
+                                onclick="autoSuggestBed()">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Smart Suggest
+                        </button>
+                    </div>
+                </div>
+
+                <!-- NAVIGATION FOOTER -->
+                <div style="margin-top:30px; display:flex; gap:10px; align-items:center;">
+                    <button type="submit" class="btn-primary" style="flex:1;">
+                        <i class="fa-solid fa-paper-plane"></i> Submit Admission
+                    </button>
+                    
+                    <button type="button" onclick="toggleMode('emergency')" 
+                            style="background:var(--accent-3); color:white; border:none; padding:10px 15px; border-radius:50%; width:50px; height:50px; font-size:1.2rem; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,0.3);"
+                            title="Switch to Emergency Mode">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+
+        <!-- === MODE 2: EMERGENCY ADMISSION (Hidden Initially) === -->
+        <div id="emergencyMode" style="display:none; background: linear-gradient(135deg, #1a1a2e, #16213e); padding:30px; border-radius:var(--radius-lg); color:white; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+            <h2 style="color:var(--accent-3); border-bottom:2px solid var(--accent-3); padding-bottom:10px; margin-bottom:20px;">
+                <i class="fa-solid fa-truck-medical fa-beat"></i> EMERGENCY FAST TRACK
+            </h2>
+            
+            <form asp-controller="Admissions" asp-action="CreateEmergency" method="post" onsubmit="setClientTime()">
+                <input type="hidden" name="ClientAdmissionTime" id="ClientAdmissionTime" />
+                <div class="form-group mb-3">
+                    <label>First Name</label>
+                    <input name="FirstName" class="form-control" style="background:rgba(255,255,255,0.1); color:white; border:none;" required />
+                </div>
+                <div class="form-group mb-3">
+                    <label>Age</label>
+                    <input name="Age" type="number" class="form-control" style="background:rgba(255,255,255,0.1); color:white; border:none;" required />
+                </div>
+                <div class="form-group mb-3">
+                    <label>Condition</label>
+                    <textarea name="MedicalCondition" class="form-control" style="background:rgba(255,255,255,0.1); color:white; border:none;" required>Accident / Trauma</textarea>
+                </div>
+
+                <!-- EMERGENCY BEDS ONLY -->
+                <div class="form-group mb-3">
+                    <label style="color:var(--accent-warn);">Allocate Emergency Bed</label>
+                    <select name="BedId" id="emergencyBedSelect" class="form-control" style="background:rgba(255,255,255,0.1); color:white; border:1px solid var(--accent-warn);" required>
+                        <!-- Filled by JS -->
+                    </select>
+                </div>
+
+                <!-- TRAUMA DOCTORS -->
+                <div class="form-group mb-3">
+                    <label style="color:var(--accent-info);">Specialized Doctor</label>
+                    <select name="DoctorId" id="traumaDocSelect" class="form-control" style="background:rgba(255,255,255,0.1); color:white; border:none;" required>
+                        <!-- Filled by JS -->
+                    </select>
+                </div>
+
+                <!-- NAVIGATION FOOTER -->
+                <div style="margin-top:30px; display:flex; gap:10px; align-items:center;">
+                    <button type="button" onclick="toggleMode('standard')" 
+                            style="background:rgba(255,255,255,0.2); color:white; border:none; padding:10px 15px; border-radius:50%; width:50px; height:50px; font-size:1.2rem; cursor:pointer;"
+                            title="Back to Standard Mode">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+
+                    <button type="submit" class="btn btn-danger" style="flex:1; padding:15px; font-weight:bold; font-size:1.1rem;">
+                        <i class="fa-solid fa-star-of-life"></i> ADMIT IMMEDIATELY
+                    </button>
+                </div>
+            </form>
+
+            <div style="margin-top:30px; text-align:center; opacity:0.6; font-size:0.8rem;">
+                * Bypasses normal registration queue.<br>
+                * Allocates 'Emergency' ward only.
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // set client timestamp (ISO) just before form submit so server can use browser-local time
+        function setClientTime() {
+            try {
+                const iso = new Date().toISOString();
+                document.querySelectorAll('#ClientAdmissionTime').forEach(i => i.value = iso);
+            } catch (e) {
+                console.warn('Failed to set client time:', e);
+            }
+            return true; // allow submit
+        }
+
+        // Init Global State
+        window.allBeds = @(Html.Raw(ViewData["BedsJson"] ?? "[]"));
+        
+        // Reviewed Patients Data
+        const reviewedPatients = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.ReviewedPatients));
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const sel = document.getElementById('reviewedPatientSelect');
+            if(sel && reviewedPatients) {
+                console.log("DEBUG: reviewedPatients raw:", reviewedPatients); // DEBUG LOG
+                reviewedPatients.forEach(p => {
+                    console.log("DEBUG: Processing patient:", p); // DEBUG LOG
+                    const opt = document.createElement('option');
+                    // Handle Case Sensitivity (Pascal vs Camel)
+                    const pId = p.Id || p.id;
+                    const pOffId = p.OfficialId || p.officialId || "N/A";
+                    const pName = p.Name || p.name || "Unknown";
+                    const pCond = p.MedicalCondition || p.medicalCondition || "";
+
+                    opt.value = pId;
+                    opt.text = `[${pOffId}] ${pName} - ${pCond}`;
+                    sel.appendChild(opt);
+                });
+            }
+        });
+
+        function autoFillPatient() {
+            const id = document.getElementById('reviewedPatientSelect').value;
+            // Reset if empty
+            if(!id) {
+                resetFormFields();
+                return;
+            }
+            
+            const p = reviewedPatients.find(x => (x.Id || x.id) == id);
+            if(p) {
+                // Determine names (Prefer explicit, fallback to split)
+                let fName = p.FirstName || p.firstName;
+                let lName = p.LastName || p.lastName;
+
+                if (!fName && !lName) {
+                     const fullName = (p.Name || p.name || "").trim();
+                     const parts = fullName.split(' ');
+                     fName = parts[0] || "Unknown";
+                     lName = parts.slice(1).join(' ') || "Patient";
+                }
+
+                const fields = [
+                    { id: 'FirstName', val: fName },
+                    { id: 'LastName', val: lName },
+                    { id: 'Age', val: p.Age || p.age },
+                    { id: 'Gender', val: p.Gender || p.gender },
+                    { id: 'MedicalCondition', val: p.MedicalCondition || p.medicalCondition },
+                    { id: 'BloodGroup', val: p.BloodGroup || p.bloodGroup },
+                    { id: 'GuardianName', val: p.GuardianName || p.guardianName },
+                    { id: 'Address', val: p.Address || p.address }
+                ];
+
+                document.getElementById('ExistingPatientId').value = p.Id || p.id;
+
+                fields.forEach(f => {
+                    const el = document.getElementById(f.id);
+                    if(el) {
+                        el.value = f.val || ''; // Ensure undefined becomes empty string
+                        makeReadOnly(el);
+                    }
+                });
+                
+                // Highlight critical
+                if(p.MedicalCondition && p.MedicalCondition.toLowerCase().includes('critical')) {
+                    document.getElementById('IsEmergency').checked = true;
+                }
+                
+                // Trigger Smart Suggest automatically
+                autoSuggestBed();
+            }
+        }
+
+        function makeReadOnly(el) {
+            el.readOnly = true;
+            el.classList.add('locked-input');
+            el.tabIndex = -1; // Prevent tabbing
+            el.style.backgroundColor = '#e9ecef'; // Explicit bootstrap-like gray
+            el.title = "Official record - locked";
+            
+            // Prevent focus
+            el.onfocus = function() { this.blur(); };
+
+            // Special handling for SELECT elements
+            if(el.tagName === 'SELECT') {
+                el.style.pointerEvents = 'none'; // Prevent clicking
+                el.style.touchAction = 'none'; // Prevent touch
+                el.onmousedown = function(e) { e.preventDefault(); return false; };
+                el.onkeydown = function(e) { e.preventDefault(); return false; };
+            }
+
+            // Warning on click (wrapper)
+            if(el.parentElement) {
+                el.parentElement.onclick = function() {
+                     if(el.classList.contains('locked-input')) {
+                         if(window.showNotification) {
+                             window.showNotification("🚫 Access Denied: Field is auto-filled from official records.", "error");
+                         } else {
+                             // Fallback toast or log
+                             console.warn("Field is locked");
+                         }
+                     }
+                };
+            }
+        }
+
+        function resetFormFields() {
+             const fields = ['FirstName', 'LastName', 'Age', 'Gender', 'MedicalCondition', 'BloodGroup', 'GuardianName', 'Address'];
+             document.getElementById('ExistingPatientId').value = '';
+             
+             fields.forEach(id => {
+                 const el = document.getElementById(id);
+                 if(el) {
+                     el.value = '';
+                     el.readOnly = false;
+                     el.classList.remove('locked-input');
+                     el.tabIndex = 0; // Restore tabbing
+                     el.title = "";
+                     el.style.backgroundColor = '';
+                     el.style.cursor = 'text';
+                     el.onclick = null; 
+                     el.onfocus = null; // Clear blur handler
+                     
+
+                     // Restore SELECT
+                     if(el.tagName === 'SELECT') {
+                         el.style.pointerEvents = 'auto';
+                         el.style.touchAction = 'auto';
+                         el.onmousedown = null;
+                         el.onkeydown = null;
+                     }
+                     
+
+                     if(el.parentElement && el.parentElement.onclick) el.parentElement.onclick = null;
+                 }
+             });
+        }
+
+        // Populate Bed Select from Global State
+        document.addEventListener('DOMContentLoaded', () => {
+             const sel = document.getElementById('bedSelect');
+             if(sel && window.allBeds) {
+                 // Group by Ward
+                 const wards = {};
+                 window.allBeds.forEach(b => {
+                     const ward = b.Ward || b.ward || 0;
+                     // FILTER OUT TRAUMA BEDS from Standard List
+                     const bNum = b.BedNumber || b.bedNumber || "";
+                     if(bNum.includes('E-106') || bNum.includes('E-107') || bNum.includes('E-108')) return;
+
+                     const wName = getWardName(ward);
+                     if(!wards[wName]) wards[wName] = [];
+                     wards[wName].push(b);
+                 });
+
+                 // Create OptGroups
+                 Object.keys(wards).forEach(wardName => {
+                     const group = document.createElement('optgroup');
+                     group.label = wardName;
+                     
+                     wards[wardName].forEach(b => {
+                         const opt = document.createElement('option');
+                         // Handle Case Sensitivity
+                         const bId = b.Id || b.id;
+                         const bNum = b.BedNumber || b.bedNumber;
+                         const bStat = (b.Status !== undefined) ? b.Status : b.status;
+                         
+
+                         opt.value = bId;
+                         
+                         let statusText = "Available";
+                         if(bStat === 1) statusText = "Occupied";
+                         else if(bStat === 2) statusText = "Cleaning";
+                         else if(bStat === 3) statusText = "Maintenance";
+                         
+                         opt.text = `Unit ${bNum} - ${statusText}`;
+                         
+                         // Style occupied/unavailable beds to look different but selectable
+                         if(bStat !== 0) {
+                             opt.style.color = 'var(--accent-1)'; // Reddish for occupied
+                         }
+                         
+                         group.appendChild(opt);
+                     });
+                     
+                     sel.appendChild(group);
+                 });
+                 
+                 // Pre-select if URL param exists
+                 const params = new URLSearchParams(window.location.search);
+                 const preId = params.get('bedId');
+                 if(preId) sel.value = preId;
+             }
+        });
+        
+        function getWardName(v) {
+            return ['General', 'ICU', 'Emergency', 'Surgical', 'Isolation Ward'][v] || 'Ward';
+        }
+        
+
+
+        async function autoSuggestBed() {
+            const condition = document.getElementById('MedicalCondition').value;
+            if(!condition) {
+                alert("Please enter a Medical Condition first.");
+                return;
+            }
+
+            const btn = document.querySelector('button[onclick="autoSuggestBed()"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Thinking...';
+            btn.disabled = true;
+
+            try {
+                const res = await fetch(`/Admissions/SuggestBed?condition=${encodeURIComponent(condition)}`);
+
+
+                const data = await res.json();
+
+                if(data.success) {
+                    const sel = document.getElementById('bedSelect');
+                    sel.value = data.bedId;
+                    
+                    // Trigger visual feedback
+                    sel.style.border = '2px solid var(--accent-success)';
+                    sel.style.boxShadow = '0 0 10px var(--accent-success)';
+                    
+                    if(window.showNotification) 
+                        showNotification(`Reason: ${data.reason}`, 'success');
+                    else 
+                        alert(`Suggested: Unit ${data.bedNumber}\nReason: ${data.reason}`);
+
+                } else {
+                    if(window.showNotification)
+                        showNotification(data.message, 'warning');
+                    else
+                        alert(data.message);
+                }
+            } catch(e) {
+                console.error(e);
+                alert("Failed to get suggestion.");
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+        
+        // --- EMERGENCY MODE TOGGLE ---
+        function toggleMode(mode) {
+            const std = document.getElementById('standardMode');
+            const emg = document.getElementById('emergencyMode');
+
+            if (mode === 'emergency') {
+                std.style.display = 'none';
+                emg.style.display = 'block';
+                emg.classList.add('animate__animated', 'animate__fadeInRight'); // Optional animation class if available
+                loadEmergencyData();
+            } else {
+                emg.style.display = 'none';
+                std.style.display = 'block';
+                std.classList.add('animate__animated', 'animate__fadeInLeft');
+            }
+        }
+
+        function loadEmergencyData() {
+            // 1. Filter Emergency Beds (TRAUMA ONLY: E-106, E-107, E-108)
+            const bedSelect = document.getElementById('emergencyBedSelect');
+            if (bedSelect && bedSelect.options.length === 0) { // Load if empty
+                 // Strict Filter: Ward 2 AND BedNumber >= E-106
+                 const erBeds = window.allBeds.filter(b => {
+                     const isEmg = (b.Ward === 2 || b.ward === 2);
+                     const bNum = (b.BedNumber || b.bedNumber || "");
+                     // Check for specific Trauma Beds
+                     return isEmg && (bNum.includes('E-106') || bNum.includes('E-107') || bNum.includes('E-108'));
+                 });
+                
+                if (erBeds.length === 0) {
+                     bedSelect.innerHTML = '<option value="" disabled>NO TRAUMA BEDS AVAILABLE</option>';
+                } else {
+                    bedSelect.innerHTML = '<option value="">-- Select Trauma Bed --</option>';
+                    erBeds.forEach(b => {
+                        const opt = document.createElement('option');
+                        opt.value = b.Id || b.id;
+                        const status = (b.Status === 0 || b.status === 0) ? "AVAILABLE" : "OCCUPIED";
+                        opt.text = `${b.BedNumber || b.bedNumber} [${status}]`;
+                        // Trauma beds should be red bold
+                        opt.style.color = '#ff4444';
+                        opt.style.fontWeight = 'bold';
+                        
+                        if(status !== "OCCUPIED") { 
+                             bedSelect.appendChild(opt);
+                        }
+                    });
+                }
+            }
+
+            // 2. Filter Trauma Doctors
+            const docSelect = document.getElementById('traumaDocSelect');
+            if (docSelect && docSelect.options.length === 0) {
+                // Use the raw ViewBag data serialized
+                const allDocs = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(ViewBag.Doctors));
+                const traumaDocs = allDocs.filter(d => d.Specialty && (d.Specialty.includes('Trauma') || d.Specialty.includes('Emergency') || d.Specialty.includes('Accident')));
+                
+                docSelect.innerHTML = '<option value="">-- Trauma Team --</option>';
+                traumaDocs.forEach(d => {
+                     const opt = document.createElement('option');
+                     opt.value = d.Id;
+                     opt.text = d.Name;
+                     docSelect.appendChild(opt);
+                });
+            }
+        }
+    </script>
+}
